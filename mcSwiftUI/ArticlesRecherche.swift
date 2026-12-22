@@ -1,27 +1,9 @@
-//
-//  TestbarreRecherche.2.swift
-//  PROJET GAMEMATCH
-//
-//  Created by apprenant53 on 24/03/2023.
-//
-
+// ArticlesRecherche.swift — GameMatch (Direction A)
 import SwiftUI
 
+/// Tuile console utilisée par la recherche.
 struct TestbarreRecherche_2: View {
-    
     let meteoParam: ListConsole
-    var body: some View {
-       
-            VStack{
-                Image(systemName: meteoParam.imageName)
-                    .resizable()
-                    .scaledToFit()
-                Text(meteoParam.name)
-            }
-        }
-    }
-struct TestbarreRecherche_2_Previews: PreviewProvider {
-    static var previews: some View {
-        TestbarreRecherche_2(meteoParam: m1)
-    }
+    var body: some View { VStack(spacing: 8) { Image(systemName: meteoParam.imageName).resizable().scaledToFit().frame(height: 36).foregroundStyle(GMColor.action); GMChip(title: meteoParam.name) }.gmCard() }
 }
+struct TestbarreRecherche_2_Previews: PreviewProvider { static var previews: some View { TestbarreRecherche_2(meteoParam: m1) } }
