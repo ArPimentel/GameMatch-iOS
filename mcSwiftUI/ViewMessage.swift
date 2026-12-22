@@ -1,83 +1,47 @@
+// ViewMessage.swift — GameMatch (Direction A)
 import SwiftUI
+
+struct ChatMessage: Identifiable {
+    let id = UUID()
+    let texte: String
+    let deMoi: Bool
+}
 
 struct ViewMessage: View {
     @State private var messageText = ""
-    @State var messages: [String] = ["Salut"]
-    
+    @State private var messages = [ChatMessage(texte: "Salut ! Ton jeu est toujours disponible ?", deMoi: false)]
     var body: some View {
-        NavigationView() {
-            VStack {
-                HStack {
-                    
-                    Image(systemName: "bubble.left.fill")
-                        .font(.system(size:26))
-                        .foregroundColor(GMColor.action)
-                }
-                
-                ScrollView {
-                    ForEach(messages, id: \.self) {message in
-                        if message.contains("[USER]") {
-                            let newMessage = message.replacingOccurrences(of: "[USER]", with: "")
-                            
-                            HStack{
-                                Spacer()
-                                Text(newMessage)
-                                    .padding()
-                                    .foregroundColor(.white)
-                                    .background(GMColor.action)
-                                    .padding(.horizontal, 16)
-                                    .padding(.bottom, 10)
-                            }
-                        } else {
-                            HStack{
-                                Text(message)
-                                    .padding()
-                                    .background(GMColor.actionSoft)
-                                    .padding(.horizontal, 16)
-                                    .padding(.bottom, 10)
-                                Spacer()
-                            }
+        VStack(spacing: 12) {
+            GMSectionHeader(title: "Messages", subtitle: "Conversation de démonstration, sans envoi réseau")
+            HStack(spacing: 8) { GMChip(text: "Vente", selected: true); GMChip(text: "Remise en main propre") }
+            ScrollView {
+                VStack(spacing: 10) {
+                    ForEach(messages) { message in
+                        HStack {
+                            if message.deMoi { Spacer() }
+                            Text(message.texte).padding(12)
+                                .foregroundStyle(message.deMoi ? Color.white : GMColor.brandSlate)
+                                .background(message.deMoi ? GMColor.accent : GMColor.actionSoft)
+                                .clipShape(RoundedRectangle(cornerRadius: 16))
+                            if !message.deMoi { Spacer() }
                         }
                     }
                 }
-                
-                HStack {
-                    TextField("Votre message...", text: $messageText)
-                        .padding()
-                        .background(GMColor.background)
-                        .cornerRadius(GMRadius.button)
-                        .onSubmit {
-                            sendMessage(message: messageText)
-                            
-                        }
-                    Button {
-                        sendMessage(message: messageText)
-                    } label: {
-                        Image(systemName: "paperplane.fill")
-                    }
-                    .font(.system(size:26))
-                    .padding(.horizontal,10)
-                }
-                .padding()
-                .navigationBarTitle("Messages", displayMode: .inline)
             }
-        }
+            HStack(spacing: 10) {
+                TextField("Écrire un message…", text: $messageText).gmCard()
+                Button { envoyer() } label: { Image(systemName: "paperplane.fill").foregroundStyle(.white).padding(14).background(GMColor.accent).clipShape(Circle()) }
+                    .accessibilityLabel("Envoyer")
+            }
+        }.padding(16).background(GMColor.background.ignoresSafeArea())
     }
-    func sendMessage(message: String) {
-        withAnimation {
-            messages.append("[USER]" + message)
-            self.messageText = ""
-        }
-        DispatchQueue.main.asyncAfter (deadline: .now() + 1) {
-            withAnimation {
-                messages.append(getBotReponse(message: message))
-            }
-        }
+    private func envoyer() {
+        let texte = messageText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !texte.isEmpty else { return }
+        messages.append(ChatMessage(texte: texte, deMoi: true))
+        messageText = ""
+        messages.append(ChatMessage(texte: getBotReponse(message: texte), deMoi: false))
     }
 }
 
-struct ViewMessage_Previews: PreviewProvider {
-    static var previews: some View {
-        ViewMessage()
-    }
-}
+struct ViewMessage_Previews: PreviewProvider { static var previews: some View { ViewMessage() } }
