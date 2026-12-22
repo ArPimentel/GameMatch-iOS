@@ -1,24 +1,5 @@
-//
-//  PROJET_GAMEMATCHApp.swift
-//  PROJET GAMEMATCH
-//
-//  Created by apprenant53 on 22/03/2023.
-//
-
+// StructTabBar.swift — GameMatch
 import SwiftUI
 
-struct StructTabBar: App {
-    
-    @StateObject var viewRouter = ViewRouter()
-    
-    var body: some Scene {
-        
-        WindowGroup {
-            
-            ContentView(viewRouter: viewRouter)
-        }
-    }
-}
-
-
-
+// Ancien doublon du point d'entrée App, retiré pour éviter deux App.
+// La navigation par onglets vit dans ContenView.swift (TabView + ViewRouter).
