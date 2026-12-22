@@ -1,0 +1,57 @@
+name: Corriger la police (temporaire)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  corriger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restaurer la référence police et corriger le README
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          assert Path('PoiretOne-Regular.ttf').is_file()
+          assert Path('CustomFonts-Info.plist').is_file()
+          pbx = Path('mcSwiftUI.xcodeproj/project.pbxproj')
+          text = pbx.read_text(encoding='utf-8')
+          assert 'PoiretOne-Regular.ttf' not in text
+          build_id = 'AA0000000000000000000001'
+          file_id = 'AA0000000000000000000002'
+          text = text.replace('/* Begin PBXBuildFile section */\n',
+              '/* Begin PBXBuildFile section */\n\t\t' + build_id + ' /* PoiretOne-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = ' + file_id + ' /* PoiretOne-Regular.ttf */; };\n', 1)
+          text = text.replace('/* Begin PBXFileReference section */\n',
+              '/* Begin PBXFileReference section */\n\t\t' + file_id + ' /* PoiretOne-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "PoiretOne-Regular.ttf"; path = "../PoiretOne-Regular.ttf"; sourceTree = "<group>"; };\n', 1)
+          anchor = '/* Assets.xcassets */,\n'
+          assert anchor in text
+          text = text.replace(anchor, anchor + '\t\t\t\t' + file_id + ' /* PoiretOne-Regular.ttf */,\n', 1)
+          anchor2 = '/* Assets.xcassets in Resources */,\n'
+          assert anchor2 in text
+          text = text.replace(anchor2, anchor2 + '\t\t\t\t' + build_id + ' /* PoiretOne-Regular.ttf in Resources */,\n', 1)
+          pbx.write_text(text, encoding='utf-8')
+          readme = Path('README.md')
+          text = readme.read_text(encoding='utf-8')
+          replacements = [
+              ("les playgrounds, la police Poiret One et `CustomFonts-Info.plist` restent absents",
+               "les playgrounds restent absents ; la police Poiret One et `CustomFonts-Info.plist`, présents à la racine, sont référencés par le projet"),
+              ("- Police personnalisée Poiret One absente du dépôt : la référence de ressource `PoiretOne-Regular.ttf` a été retirée du projet (repli sur la police système), et `CustomFonts-Info.plist` reste absent.",
+               "- Police personnalisée Poiret One (`PoiretOne-Regular.ttf` à la racine, référencée dans le projet avec le chemin `../PoiretOne-Regular.ttf`), `CustomFonts-Info.plist` présent à la racine."),
+              ("└── ViewRouter.swift           # routage des écrans",
+               "├── ViewRouter.swift           # routage des écrans\n├── PoiretOne-Regular.ttf      # police personnalisée\n└── CustomFonts-Info.plist     # déclaration de la police"),
+              ("icône d'app, police Poiret One, playgrounds et `CustomFonts-Info.plist` restent à fournir",
+               "icône d'app et playgrounds restent à fournir")]
+          for old, new in replacements:
+              assert old in text, old
+              text = text.replace(old, new)
+          readme.write_text(text, encoding='utf-8')
+          print('police restaurée, README corrigé')
+          PY
+      - name: Committer sur main
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add mcSwiftUI.xcodeproj/project.pbxproj README.md
+          git diff --cached --stat
+          git commit -m 'Restaurer la référence à la police Poiret One' -m 'PoiretOne-Regular.ttf et CustomFonts-Info.plist sont présents à la racine : référence de ressource restaurée avec le chemin ../PoiretOne-Regular.ttf depuis le groupe mcSwiftUI, README corrigé.'
+          git push
