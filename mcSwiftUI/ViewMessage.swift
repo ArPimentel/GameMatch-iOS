@@ -11,7 +11,7 @@ struct ViewMessage: View {
                     
                     Image(systemName: "bubble.left.fill")
                         .font(.system(size:26))
-                        .foregroundColor(Color.blue)
+                        .foregroundColor(GMColor.action)
                 }
                 
                 ScrollView {
@@ -24,7 +24,7 @@ struct ViewMessage: View {
                                 Text(newMessage)
                                     .padding()
                                     .foregroundColor(.white)
-                                    .background(.blue.opacity(0.8))
+                                    .background(GMColor.action)
                                     .padding(.horizontal, 16)
                                     .padding(.bottom, 10)
                             }
@@ -32,7 +32,7 @@ struct ViewMessage: View {
                             HStack{
                                 Text(message)
                                     .padding()
-                                    .background(.gray.opacity(0.15))
+                                    .background(GMColor.actionSoft)
                                     .padding(.horizontal, 16)
                                     .padding(.bottom, 10)
                                 Spacer()
@@ -44,8 +44,8 @@ struct ViewMessage: View {
                 HStack {
                     TextField("Votre message...", text: $messageText)
                         .padding()
-                        .background(Color.gray.opacity(0.1))
-                        .cornerRadius(10)
+                        .background(GMColor.background)
+                        .cornerRadius(GMRadius.button)
                         .onSubmit {
                             sendMessage(message: messageText)
                             

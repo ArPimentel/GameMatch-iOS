@@ -49,9 +49,9 @@ struct Profil: View {
                     
                     ZStack{
                         Rectangle()
-                            .foregroundColor(.gray)
+                            .foregroundColor(GMColor.textSecondary)
                             .frame(width: 180, height: 60)
-                            .cornerRadius(20)
+                            .cornerRadius(GMRadius.card)
                             .opacity(0.8)
                             .shadow(color: Color.black.opacity(0.5),
                                     radius: 3,
@@ -63,9 +63,9 @@ struct Profil: View {
                     }
                     ZStack{
                         Rectangle()
-                            .foregroundColor(.gray)
+                            .foregroundColor(GMColor.textSecondary)
                             .frame(width: 180, height: 60)
-                            .cornerRadius(20)
+                            .cornerRadius(GMRadius.card)
                             .opacity(0.8)
                             .shadow(color: Color.black.opacity(0.5),
                                     radius: 3,
@@ -79,11 +79,11 @@ struct Profil: View {
                         }) {
                             if self.isLiked {
                                 Label("Je n'aime plus", systemImage: self.dislikeIconName)
-                                    .foregroundColor(.black)
+                                    .foregroundColor(GMColor.textPrimary)
                                     .fontWeight(.bold)
                             } else {
                                 Label("J'aime", systemImage: self.likeIconName)
-                                    .foregroundColor(.black)
+                                    .foregroundColor(GMColor.textPrimary)
                                     .fontWeight(.bold)
                             }
                         }
@@ -95,7 +95,7 @@ struct Profil: View {
                 Group {
                     HStack(spacing: 10) {
                         Image(systemName: "birthday.cake.fill")
-                            .foregroundColor(.black)
+                            .foregroundColor(GMColor.textPrimary)
                         
                         
                         Text("Âge:  \(age) ans")
@@ -106,7 +106,7 @@ struct Profil: View {
                     
                     HStack(spacing: 10) {
                         Image(systemName: "building.2.fill")
-                            .foregroundColor(.black)
+                            .foregroundColor(GMColor.textPrimary)
                         
                         
                         Text("Ville:  \(city)")
@@ -142,8 +142,8 @@ struct Profil: View {
                 
                 Divider()
                     .frame(height: 1)
-                    .background(Color.white)
-                    .font(.system(size: 10, weight: .heavy))
+                    .background(GMColor.surface)
+                    .font(.system(size: 12, weight: .heavy))
                 
                 HStack() {
                     VStack {
@@ -188,8 +188,8 @@ struct Profil: View {
                 }
                 Divider()
                     .frame(height: 1)
-                    .background(Color.white)
-                    .font(.system(size: 10, weight: .heavy))
+                    .background(GMColor.surface)
+                    .font(.system(size: 12, weight: .heavy))
                 
                 HStack() {
                     VStack {
@@ -236,8 +236,8 @@ struct Profil: View {
                 
                 Divider()
                     .frame(height: 1)
-                    .background(Color.white)
-                    .font(.system(size: 10, weight: .heavy))
+                    .background(GMColor.surface)
+                    .font(.system(size: 12, weight: .heavy))
                 
                 HStack {
                     VStack {
@@ -303,7 +303,7 @@ struct RatingView: View {
                         rating = number
                     }, label: {
                         Image(systemName: number <= rating ? "star.fill" : "star")
-                            .foregroundColor(.yellow)
+                            .foregroundColor(GMColor.star)
                     })
                 }
             }

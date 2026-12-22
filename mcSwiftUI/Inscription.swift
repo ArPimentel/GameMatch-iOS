@@ -13,16 +13,16 @@ struct Inscription: View {
 
         VStack {
             ZStack {
-                Rectangle().foregroundColor(Color("gray")).ignoresSafeArea()
+                Rectangle().foregroundColor(GMColor.background).ignoresSafeArea()
                     
                 VStack {
                     Image("logo")
                         .accentColor(Color(.blue))
                     Text("Match un jeu et adopte le")
                         .fontWeight(.bold)
-                        .foregroundColor(Color("azulOscuro"))
+                        .foregroundColor(GMColor.brandSlate)
                     Text("Vente, location et échange")
-                        .foregroundColor(Color("azulOscuro")).bold()
+                        .foregroundColor(GMColor.brandSlate).bold()
                     Text("")
                         .padding(.bottom)
                     Button(action: {
@@ -30,13 +30,13 @@ struct Inscription: View {
                     }, label: {
                         VStack {
                             ZStack {
-                                Rectangle().frame(width: 100, height: 40).cornerRadius(8)
+                                Rectangle().frame(width: 100, height: 40).cornerRadius(GMRadius.button)
                                 Text("INCRIPTION").foregroundColor(.white).font(.system(size: 13).bold())
                             }
                         }
                     })
                     
-                    .foregroundColor(Color("azulOscuro"))
+                    .foregroundColor(GMColor.brandSlate)
                     .shadow(radius: /*@START_MENU_TOKEN@*/10/*@END_MENU_TOKEN@*/)
                     
                     
@@ -46,7 +46,7 @@ struct Inscription: View {
                         
                         VStack {
                             ZStack {
-                                Rectangle().frame(width: 100, height: 40).cornerRadius(8)
+                                Rectangle().frame(width: 100, height: 40).cornerRadius(GMRadius.button)
                                 Text("CONNEXION").foregroundColor(.white).font(.system(size: 13).bold())
 //                                Text("\(tabJeux)")
                             }
@@ -54,7 +54,7 @@ struct Inscription: View {
                     })
                     
                     .shadow(radius: /*@START_MENU_TOKEN@*/10/*@END_MENU_TOKEN@*/)
-                    .foregroundColor(Color("azulOscuro"))
+                    .foregroundColor(GMColor.brandSlate)
                             }
                         }
                     .shadow(radius: /*@START_MENU_TOKEN@*/10/*@END_MENU_TOKEN@*/)

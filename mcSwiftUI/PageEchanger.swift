@@ -21,7 +21,7 @@ struct PageEchanger: View {
         GeometryReader {geometry in
             NavigationView(){
                 ZStack {
-                    Rectangle().foregroundColor(Color(hue: 0.575, saturation: 0.611, brightness: 1.0)).ignoresSafeArea()
+                    Rectangle().foregroundColor(GMColor.background).ignoresSafeArea()
                     VStack{
                         
                         Form {
@@ -34,9 +34,9 @@ struct PageEchanger: View {
                                     VStack{
                                         Text("**Date de forfait**")
                                         Text(debut, formatter: dateFormatter)
-                                            .foregroundColor(Color.red)
+                                            .foregroundColor(GMColor.favorite)
                                         Text(fin, formatter: dateFormatter)
-                                            .foregroundColor(Color.red)
+                                            .foregroundColor(GMColor.favorite)
                                     }
                                 }
                             }
@@ -54,7 +54,7 @@ struct PageEchanger: View {
                             }
                             HStack{
                                 List{
-                                    Text("Caution").font(.callout).foregroundColor(Color.red)
+                                    Text("Caution").font(.callout).foregroundColor(GMColor.favorite)
                                     Spacer()
                                     Text("200€")
                                 }
@@ -74,9 +74,9 @@ struct PageEchanger: View {
                                 ZStack{
                                     Text("Publier")
                                         .fontWeight(.bold)
-                                        .foregroundColor(Color.black)
-                                    Rectangle().frame(width: 150, height: 50).cornerRadius(10)
-                                        .foregroundColor(Color("azulOscuro"))
+                                        .foregroundColor(GMColor.textPrimary)
+                                    Rectangle().frame(width: 150, height: 50).cornerRadius(GMRadius.button)
+                                        .foregroundColor(GMColor.brandSlate)
                                         .opacity(0.5)
                                 }
                             })
@@ -91,7 +91,7 @@ struct PageEchanger: View {
                                 .resizable()
                                 .aspectRatio(contentMode: .fit)
                                 .frame(width:geometry.size.width/7-8, height: geometry.size.width/7-8)
-                                .foregroundColor(.black)
+                                .foregroundColor(GMColor.textPrimary)
                                 .opacity(0.0)
                         })
                         .offset(y: geometry.size.height / 60)

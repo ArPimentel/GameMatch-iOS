@@ -22,7 +22,7 @@ struct PageLocation: View {
         GeometryReader {geometry in
             NavigationView(){
                 ZStack {
-                    Rectangle().foregroundColor(Color("azul")).ignoresSafeArea().ignoresSafeArea()
+                    Rectangle().foregroundColor(GMColor.background).ignoresSafeArea().ignoresSafeArea()
                     VStack{
                         
                         Form {
@@ -37,10 +37,10 @@ struct PageLocation: View {
                                 VStack{
                                     Text("**Date de forfait**")
                                     Text(debut, formatter: dateFormatter)
-                                        .foregroundColor(Color.red)
+                                        .foregroundColor(GMColor.favorite)
                                     
                                     Text(fin, formatter: dateFormatter)
-                                        .foregroundColor(Color.red)
+                                        .foregroundColor(GMColor.favorite)
                                 }
                             }
                             
@@ -79,9 +79,9 @@ struct PageLocation: View {
                                 ZStack{
                                     Text("Publier")
                                         .fontWeight(.bold)
-                                        .foregroundColor(Color.black)
-                                    Rectangle().frame(width: 150, height: 50).cornerRadius(10)
-                                        .foregroundColor(Color("azulOscuro"))
+                                        .foregroundColor(GMColor.textPrimary)
+                                    Rectangle().frame(width: 150, height: 50).cornerRadius(GMRadius.button)
+                                        .foregroundColor(GMColor.brandSlate)
                                         .opacity(0.5)
                                 }
                             })
@@ -95,7 +95,7 @@ struct PageLocation: View {
                                 .resizable()
                                 .aspectRatio(contentMode: .fit)
                                 .frame(width:geometry.size.width/7-8, height: geometry.size.width/7-8)
-                                .foregroundColor(.black)
+                                .foregroundColor(GMColor.textPrimary)
                                 .opacity(0.9)
                         })
                         .offset(y: geometry.size.height / 60)

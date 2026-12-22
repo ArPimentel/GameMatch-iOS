@@ -18,7 +18,7 @@ struct Accueil: View {
             
             NavigationView {
                 ZStack{
-                    Rectangle().foregroundColor(Color(.white)).ignoresSafeArea().opacity(0.6).ignoresSafeArea()
+                    Rectangle().foregroundColor(GMColor.background).ignoresSafeArea()
                     
                     ScrollView {
                         VStack(spacing: 3) {
@@ -36,7 +36,7 @@ struct Accueil: View {
                             .resizable()
                             .aspectRatio(contentMode: .fit)
                             .frame(width:geometry.size.width/6-8, height: geometry.size.width/6-8)
-                            .foregroundColor(.black)
+                            .foregroundColor(GMColor.textPrimary)
                             .opacity(0.10)
                     })
                     .offset(y: geometry.size.height / 2.5)
