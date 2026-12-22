@@ -1,140 +1,36 @@
-//
-//  ContentView.swift
-//  mcSwiftUI
-//
-//  Created by apprenant71 on 06/03/2023.
-//
-
+// ContenView.swift — GameMatch (Direction A)
 import SwiftUI
 
 struct ContentView: View {
+    @StateObject var viewRouter: ViewRouter
+    @State private var isLogin = false
+    var body: some View {
+        Group {
+            if isLogin {
+                TabView(selection: $viewRouter.currentPage) {
+                    Accueil().tabItem { Label("Accueil", systemImage: "house.fill") }.tag(Page.home)
+                    Recherche().tabItem { Label("Recherche", systemImage: "magnifyingglass") }.tag(Page.liked)
+                    ProfilsMatch(profileImageName: "yahiko", name: "@Yahiko_Pain", bio: "Joueur passionné, échange et location.", city: "Paris", age: 26, yourGames: ["Zelda"], favoriteGames: ["Zelda"], favoriteProfiles: []).tabItem { Label("Matchs", systemImage: "heart.fill") }.tag(Page.profils)
+                    ViewMessage().tabItem { Label("Messages", systemImage: "message.fill") }.tag(Page.records)
+                    Profil(profileImageName: "jean_bon", name: "@Jean_Bon", bio: "Joueur à Marseille.", city: "Marseille", age: 30, yourGames: ["Mario Kart"], favoriteGames: ["Mario Kart"], favoriteProfiles: []).tabItem { Label("Profil", systemImage: "person.crop.circle.fill") }.tag(Page.user)
+                }.tint(GMColor.accent)
+            } else {
+                Inscription(AccederScreen: $isLogin)
+            }
+        }
+    }
+}
 
-    @StateObject var viewRouter: ViewRouter
-    @State var IsLogin = false
-    @State var showSheet: Bool = false
-    @State var isShowingSheet = true
-    @State private var selectedColor = "Type de produit"
+struct TopBar: View {
     var body: some View {
-        VStack{
-            
-            if(IsLogin){
-                TopBar()
-                GeometryReader {geometry in
-                    
-                    ZStack{
-                        VStack{
-                            switch viewRouter.currentPage{
-                            case.home:
-                                Accueil()
-                            case.liked:
-                                Recherche()
-                            case.profils:
-                                ProfilsMatch(profileImageName: "yahiko", name: "@Yahiko_Pain", bio: "", city: "Paris", age: 26, yourGames: [""], favoriteGames: ["Zelda"], favoriteProfiles: [""]).frame(width: UIScreen.main.bounds.size.width, height: 630)
-                            case .records:
-                                ViewMessage()
-                            case .user:
-                                Profil(profileImageName: "jean_bon", name: "@Jean_Bon", bio: "", city: "Marseille", age: 30, yourGames: [""], favoriteGames: [""], favoriteProfiles: [""]).frame(width: UIScreen.main.bounds.size.width, height: 630)
-                            }
-                            ZStack {
-                                HStack{
-                                    TabBarIcon( viewRouter: viewRouter, assignedPage: .home, width: geometry.size.width/5, height: geometry.size.height/34, systemIconName: "gamecontroller", TabName:"Accueil")
-                                    TabBarIcon(viewRouter: viewRouter, assignedPage: .liked, width: geometry.size.width/5, height: geometry.size.height/34, systemIconName: "magnifyingglass", TabName:"GameList")
-                                    TabBarIcon(viewRouter: viewRouter, assignedPage: .profils, width: geometry.size.width/5, height: geometry.size.height/34, systemIconName: "person.line.dotted.person", TabName:"Gamers")
-                                    TabBarIcon(viewRouter: viewRouter, assignedPage: .records, width: geometry.size.width/5, height: geometry.size.height/34, systemIconName: "message", TabName:"MSN")
-                                    TabBarIcon(viewRouter: viewRouter, assignedPage: .user, width: geometry.size.width/5, height: geometry.size.height/34, systemIconName: "person.text.rectangle", TabName:"Compte")
-                                }
-                            }
-                            .frame(width: geometry.size.width, height:geometry.size.height/9)
-                            .background(GMColor.brandSlate.shadow(color: GMColor.brandSlateDark.opacity(0.18), radius: 3)).frame(width: UIScreen.main.bounds.size.width, height: 60)
-                        }
-                        
-                    }
-                }
-                .edgesIgnoringSafeArea(.all)
-                
-            }else {
-                Inscription(AccederScreen: $IsLogin)  
-                
-            }
-        }
-        .sheet(isPresented: $showSheet, content: {
-            PageVente()
-        })
-      
-    }
-}
-struct TopBar : View{
-    var body: some View {
-        VStack  {
-            VStack{
-                HStack {
-                    Image("logo_petit").font(.system(size: 20)).fontWeight(.semibold).foregroundColor(.white)
-                    Spacer()
-                    Button (action: {
-                    }, label: {
-                        Image("manette_favoris").font(.headline).foregroundColor(.white).padding(.leading)
-                    })
-                    
-                    Button (action: {
-                    }, label: {
-                        Image(systemName: "gearshape").font(.headline).foregroundColor(.white)
-                    })
-                    
-                    Button (action: {
-                    }, label: {
-                        Image(systemName: "questionmark.circle").font(.headline).foregroundColor(.white)
-                    })
-                }
-            }
-            VStack{
-                Text("Bienvenue Yahiko_Pain")
-                    .font(.caption)
-                    .bold()
-                    .foregroundColor(.white)
-                    .multilineTextAlignment(.trailing)
-                Text("")
-                    .font(.title2)
-                    .bold()
-                    .foregroundColor(.white)
-                    .multilineTextAlignment(.center)
-                Spacer()
-                    .padding(.top)
-            }
-        }.padding()
-            .background(GMColor.brandSlate)
-            .frame(width: UIScreen.main.bounds.size.width, height: 100)
-          
-    }
-}
-//
-//// FIN TABBAR CODE
-struct ContentView_Previews: PreviewProvider {
-    static var previews: some View {
-        ContentView(viewRouter: ViewRouter())
-    }
-}
-struct TabBarIcon: View {
-    @StateObject var viewRouter: ViewRouter
-    let assignedPage: Page
-    let width, height: CGFloat
-    let systemIconName, TabName:String
-    
-    var body: some View {
-        VStack{
-            Image(systemName: systemIconName)
-                .resizable()
-                .aspectRatio(contentMode: .fit)
-                .frame(width: width, height: height)
-                .padding(.top, 10)
-            Text(TabName)
-                .font(GMFont.minimum)
+        HStack {
+            Text("GameMatch").font(.headline).foregroundStyle(GMColor.brandSlate)
             Spacer()
-        }
-        .padding(.horizontal, -5)
-        .onTapGesture {
-            viewRouter.currentPage = assignedPage
-        }
-        .foregroundColor(viewRouter.currentPage == assignedPage ? GMColor.actionBright : .white)
+            GMChip(text: "Direction A", selected: true)
+        }.padding(.horizontal, 16).padding(.vertical, 10).background(GMColor.surface)
     }
 }
-//
+
+struct ContentView_Previews: PreviewProvider {
+    static var previews: some View { ContentView(viewRouter: ViewRouter()) }
+}
