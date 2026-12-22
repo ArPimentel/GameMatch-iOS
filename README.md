@@ -2,7 +2,7 @@
 
 Prototype d'application iOS réalisé en mars 2023 (projet d'apprentissage, en équipe) autour des jeux vidéo : **vente, location et échange** de jeux et consoles entre utilisateurs, avec profils et messagerie.
 
-> État honnête : les images d'origine sont absentes du dépôt. Un catalogue `mcSwiftUI/Assets.xcassets` fournit désormais des placeholders SVG étiquetés pour chaque nom référencé (aucune fausse photo), ainsi que les couleurs `azul`, `azulOscuro`, `gray` et `AccentColor`. Les sources Swift restent à la racine alors que le projet Xcode les attend dans le groupe `mcSwiftUI/` ; les playgrounds, la police Poiret One et `CustomFonts-Info.plist` restent absents. La compilation Xcode n'a pas été vérifiée ici.
+> État honnête : les images d'origine sont absentes du dépôt. Un catalogue `mcSwiftUI/Assets.xcassets` fournit désormais des placeholders SVG étiquetés pour chaque nom référencé (aucune fausse photo), ainsi que les couleurs `azul`, `azulOscuro`, `gray` et `AccentColor`. Les sources Swift restent à la racine alors que le projet Xcode les attend dans le groupe `mcSwiftUI/` ; les playgrounds restent absents ; la police Poiret One et `CustomFonts-Info.plist`, présents à la racine, sont référencés par le projet. La compilation Xcode n'a pas été vérifiée ici.
 
 ## Fonctionnalités présentes dans le code
 
@@ -17,7 +17,7 @@ Prototype d'application iOS réalisé en mars 2023 (projet d'apprentissage, en �
 ## Stack
 
 - Swift / SwiftUI, Xcode 14.2 (projet `mcSwiftUI.xcodeproj`).
-- Police personnalisée Poiret One absente du dépôt : la référence de ressource `PoiretOne-Regular.ttf` a été retirée du projet (repli sur la police système), et `CustomFonts-Info.plist` reste absent.
+- Police personnalisée Poiret One (`PoiretOne-Regular.ttf` à la racine, référencée dans le projet avec le chemin `../PoiretOne-Regular.ttf`), `CustomFonts-Info.plist` présent à la racine.
 
 ## Lancer le projet
 
@@ -33,7 +33,9 @@ Prototype d'application iOS réalisé en mars 2023 (projet d'apprentissage, en �
 ├── *.swift                    # sources SwiftUI (à la racine)
 ├── MyPlayground.playground/   # essais (absent du dépôt, référencé par le projet)
 ├── GameMatchPlayground.playground/  # essais (absent du dépôt, référencé par le projet)
-└── ViewRouter.swift           # routage des écrans
+├── ViewRouter.swift           # routage des écrans
+├── PoiretOne-Regular.ttf      # police personnalisée
+└── CustomFonts-Info.plist     # déclaration de la police
 ```
 
 ## Assets placeholder
@@ -44,7 +46,7 @@ Couleurs créées dans le catalogue : `azul`, `azulOscuro`, `gray` et `AccentCol
 
 ## Limites connues
 
-- Assets : placeholders SVG étiquetés à la place des visuels d'origine ; icône d'app, police Poiret One, playgrounds et `CustomFonts-Info.plist` restent à fournir.
+- Assets : placeholders SVG étiquetés à la place des visuels d'origine ; icône d'app et playgrounds restent à fournir.
 - Sources Swift à la racine alors que le projet Xcode les attend dans le groupe `mcSwiftUI/`.
 - Compilation Xcode non vérifiée ici.
 - Prototype d'apprentissage : pas de backend, données en dur dans le code.

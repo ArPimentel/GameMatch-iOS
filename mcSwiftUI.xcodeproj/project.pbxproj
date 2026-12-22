@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		AA0000000000000000000001 /* PoiretOne-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000002 /* PoiretOne-Regular.ttf */; };
 		9B10E02029D64357002BDB2B /* PageLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B10E01F29D64357002BDB2B /* PageLocation.swift */; };
 		9B10E02229D64C89002BDB2B /* PageEchanger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B10E02129D64C89002BDB2B /* PageEchanger.swift */; };
 		9B10E02429D650AD002BDB2B /* SwiftUIView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B10E02329D650AD002BDB2B /* SwiftUIView.swift */; };
@@ -31,6 +32,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		AA0000000000000000000002 /* PoiretOne-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "PoiretOne-Regular.ttf"; path = "../PoiretOne-Regular.ttf"; sourceTree = "<group>"; };
 		9B10E01F29D64357002BDB2B /* PageLocation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageLocation.swift; sourceTree = "<group>"; };
 		9B10E02129D64C89002BDB2B /* PageEchanger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageEchanger.swift; sourceTree = "<group>"; };
 		9B10E02329D650AD002BDB2B /* SwiftUIView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftUIView.swift; sourceTree = "<group>"; };
@@ -113,6 +115,7 @@
 				9B2CA95229C89795002E4FF1 /* MyPlayground.test.playground */,
 				9B2CA94F29C45E99002E4FF1 /* MyPlayground.playground */,
 				9B601A8529B8CC2A00E3E0AD /* Assets.xcassets */,
+				AA0000000000000000000002 /* PoiretOne-Regular.ttf */,
 				9BC2F1B729B668AB0060E691 /* Preview Content */,
 			);
 			path = mcSwiftUI;
@@ -185,6 +188,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				9B601A8629B8CC2B00E3E0AD /* Assets.xcassets in Resources */,
+				AA0000000000000000000001 /* PoiretOne-Regular.ttf in Resources */,
 				9BC2F1B929B668AB0060E691 /* Preview Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
