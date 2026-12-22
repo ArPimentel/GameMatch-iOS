@@ -17,7 +17,7 @@ struct Recherche: View {
             VStack {
           
                 Rectangle().opacity(0).searchable(text: $text, placement: /*@START_MENU_TOKEN@*/.automatic/*@END_MENU_TOKEN@*/)
-                .frame(width: 300, height: 40).foregroundColor(.gray).cornerRadius(10)
+                .frame(width: 300, height: 44).foregroundColor(GMColor.textSecondary).cornerRadius(GMRadius.button)
                 List(ConsoleList) { ListConsole in
                     NavigationLink(destination:
                                     TestbarreRecherche_2(meteoParam: m1), label: {
@@ -31,6 +31,8 @@ struct Recherche: View {
             
             //  FIN LISTE
             .navigationBarTitle("Recherche", displayMode: .inline)
+            .background(GMColor.background)
+            .accentColor(GMColor.action)
         }
 
     }

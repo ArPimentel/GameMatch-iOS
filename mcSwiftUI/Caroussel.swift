@@ -13,13 +13,13 @@ struct Caroussel: View {
     var body: some View {
         ZStack {
             
-            Rectangle().foregroundColor(Color.white).ignoresSafeArea().opacity(0.6)
+            Rectangle().foregroundColor(GMColor.background).ignoresSafeArea()
             VStack(alignment: .center, spacing: 0) {
                 HStack{
                     Text(text).padding(.top, 10)
                         .font(Font.custom("PoiretOne", size: 20))
-                        .frame(width: UIScreen.main.bounds.size.width, height: 10)  .foregroundColor(.black)
-                        .background(Color(.white))
+                        .frame(width: UIScreen.main.bounds.size.width, height: 10)  .foregroundColor(GMColor.brandSlate)
+                        .background(GMColor.background)
                 }
                 ScrollView(.horizontal, showsIndicators: false){
                     HStack {
@@ -50,8 +50,8 @@ struct Caroussel: View {
                                                     .fontWeight(.bold).foregroundColor(.black)
                                                     .padding(.top)
                                                 
-                                                Text("\(jeux.price, specifier: "%.2f" + "€")").font(.callout).fontWeight(.heavy).foregroundColor(.red)
-                                                Text("\(jeux.euro)").font(.caption2).fontWeight(.bold).foregroundColor(.blue).multilineTextAlignment(.leading)
+                                                Text("\(jeux.price, specifier: "%.2f" + "€")").font(.callout).fontWeight(.heavy).foregroundColor(GMColor.action)
+                                                Text("\(jeux.euro)").font(.caption2).fontWeight(.bold).foregroundColor(GMColor.textSecondary).multilineTextAlignment(.leading)
                                                 Text("PEGI :\(jeux.ageLimit)").font(.caption2).fontWeight(.semibold).foregroundColor(.black)
                                         
                                             }

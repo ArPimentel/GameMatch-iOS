@@ -4,6 +4,14 @@ Prototype d'application iOS réalisé en mars 2023 (projet d'apprentissage, en �
 
 > État honnête : les images d'origine sont absentes du dépôt. Un catalogue `mcSwiftUI/Assets.xcassets` fournit désormais des placeholders SVG étiquetés pour chaque nom référencé (aucune fausse photo), ainsi que les couleurs `azul`, `azulOscuro`, `gray` et `AccentColor`. Les sources Swift sont dans `mcSwiftUI/`, comme l’attend le projet Xcode ; les playgrounds `MyPlayground.playground` et `MyPlayground.test.playground`, référencés par le projet, sont présents dans `mcSwiftUI/` ; l’icône `AppIcon-1024.png` (1024×1024) remplit l’emplacement AppIcon ; la police Poiret One et `CustomFonts-Info.plist`, présents à la racine, sont référencés par le projet. La compilation Xcode n'a pas été vérifiée ici.
 
+## Aperçu — maquettes direction A (clair rafraîchi)
+
+Maquettes de conception validées le 22 décembre 2026 (pas des captures du simulateur), issues des maquettes Figma GameMatch V2 et de la mémoire esthétique de l'app. Tokens et composants SwiftUI : `mcSwiftUI/DesignSystem.swift` (cyan = seule couleur d'action, ardoise de marque, Poiret One titres).
+
+| Accueil | Profil gamer | Recherche |
+|---|---|---|
+| ![Accueil](docs/maquettes/gamematch-accueil-direction-a.png) | ![Profil gamer](docs/maquettes/gamematch-profil-direction-a.png) | ![Recherche](docs/maquettes/gamematch-recherche-direction-a.png) |
+
 ## Fonctionnalités présentes dans le code
 
 - Écran d'inscription / connexion (interface seulement, aucune authentification réelle).

@@ -45,7 +45,7 @@ struct ContentView: View {
                                 }
                             }
                             .frame(width: geometry.size.width, height:geometry.size.height/9)
-                            .background(Color("azulOscuro").shadow(radius:3)).frame(width: UIScreen.main.bounds.size.width, height: 60)
+                            .background(GMColor.brandSlate.shadow(color: GMColor.brandSlateDark.opacity(0.18), radius: 3)).frame(width: UIScreen.main.bounds.size.width, height: 60)
                         }
                         
                     }
@@ -101,7 +101,7 @@ struct TopBar : View{
                     .padding(.top)
             }
         }.padding()
-            .background(Color("azulOscuro"))
+            .background(GMColor.brandSlate)
             .frame(width: UIScreen.main.bounds.size.width, height: 100)
           
     }
@@ -127,14 +127,14 @@ struct TabBarIcon: View {
                 .frame(width: width, height: height)
                 .padding(.top, 10)
             Text(TabName)
-                .font(.caption2)
+                .font(GMFont.minimum)
             Spacer()
         }
         .padding(.horizontal, -5)
         .onTapGesture {
             viewRouter.currentPage = assignedPage
         }
-        .foregroundColor(viewRouter.currentPage == assignedPage ? Color(.red): .white)
+        .foregroundColor(viewRouter.currentPage == assignedPage ? GMColor.actionBright : .white)
     }
 }
 //

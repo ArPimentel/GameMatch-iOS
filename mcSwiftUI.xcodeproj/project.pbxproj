@@ -29,6 +29,7 @@
 		9BF2270629D484A70030141A /* ViewMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BF2270529D484A70030141A /* ViewMessage.swift */; };
 		9BF2270829D484CE0030141A /* Messages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BF2270729D484CE0030141A /* Messages.swift */; };
 		9BF2270A29D4868E0030141A /* ProfilsMatch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BF2270929D4868E0030141A /* ProfilsMatch.swift */; };
+		AA0000000000000000000003 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000004 /* DesignSystem.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -58,6 +59,7 @@
 		9BF2270529D484A70030141A /* ViewMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewMessage.swift; sourceTree = "<group>"; };
 		9BF2270729D484CE0030141A /* Messages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Messages.swift; sourceTree = "<group>"; };
 		9BF2270929D4868E0030141A /* ProfilsMatch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilsMatch.swift; sourceTree = "<group>"; };
+		AA0000000000000000000004 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -105,6 +107,7 @@
 				9B10E02129D64C89002BDB2B /* PageEchanger.swift */,
 				9B10E02329D650AD002BDB2B /* SwiftUIView.swift */,
 				9B690B0429CDDCD8000BA017 /* StructTabBar.swift */,
+				AA0000000000000000000004 /* DesignSystem.swift */,
 				9B690B0229CDDC96000BA017 /* ViewRouter.swift */,
 				9B6D38D229CDAA0900064C51 /* Caroussel.swift */,
 				9B2CA95329CB00EE002E4FF1 /* Accueil.swift */,
@@ -217,6 +220,7 @@
 				9B2CA95429CB00EE002E4FF1 /* Accueil.swift in Sources */,
 				9B690B0929CDFC44000BA017 /* Recherche.swift in Sources */,
 				9B690B0529CDDCD8000BA017 /* StructTabBar.swift in Sources */,
+				AA0000000000000000000003 /* DesignSystem.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
