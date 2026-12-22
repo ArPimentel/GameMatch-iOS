@@ -1,93 +1,43 @@
+// PageVente.swift — GameMatch (Direction A)
 import SwiftUI
 
+let typeProduit = ["Console", "Jeu vidéo", "Manette", "Casque virtuel"]
+let etatDeProduit = ["Neuf", "Très bon état", "Bon état", "Satisfaisant"]
+let prixMinimal = ["10 €", "15 €", "20 €", "25 €", "30 €", "40 €", "50 €"]
 
-let typeProduit = ["Aucun produit", "Console", "Jeux video", "Manette", "Casque virtuel"]
-let etatDeProduit = ["Aucun etat","Neuf", "Tres bon etat", "Bon etat", "Satisfaisant"]
-let prixMinimal = ["10€","12€","15€","18€","20€", "25€", "28€", "30€", "40€", "43€", "46€", "50€"]
+/// Formulaire de publication partagé (vente, location, échange).
+struct GMPublishForm: View {
+    let titre: String
+    let sousTitre: String
+    let action: String
+    @State private var nom = ""
+    @State private var type = typeProduit[1]
+    @State private var etat = etatDeProduit[1]
+    @State private var prix = prixMinimal[2]
+    @State private var publie = false
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                GMSectionHeader(title: titre, subtitle: sousTitre)
+                VStack(alignment: .leading, spacing: 14) {
+                    TextField("Nom du produit", text: $nom)
+                    Picker("Type de produit", selection: $type) { ForEach(typeProduit, id: \.self) { Text($0) } }
+                    Picker("État", selection: $etat) { ForEach(etatDeProduit, id: \.self) { Text($0) } }
+                    Picker("Prix", selection: $prix) { ForEach(prixMinimal, id: \.self) { Text($0) } }
+                }.gmCard()
+                HStack(spacing: 8) { GMChip(text: type, selected: true); GMChip(text: etat); GMPriceBadge(text: prix) }
+                if publie {
+                    Label("Annonce prête : \(nom.isEmpty ? type : nom) — \(etat), \(prix).", systemImage: "checkmark.circle.fill")
+                        .foregroundStyle(GMColor.success).gmCard()
+                }
+                GMPrimaryButton(title: action, systemImage: "paperplane.fill") { publie = true }
+            }.padding(20)
+        }.background(GMColor.background.ignoresSafeArea())
+    }
+}
 
 struct PageVente: View {
-    @State var showSheet: Bool = false
-    @State private var nom = ""
-    @State private var type = typeProduit[0]
-    @State private var etat = etatDeProduit[0]
-    @State private var prix = prixMinimal[0]
-    
-    var body: some View {
-        GeometryReader {geometry in
-            NavigationView(){
-                ZStack {
-                    Rectangle().foregroundColor(GMColor.brandSlate).ignoresSafeArea().ignoresSafeArea()
-                    VStack{
-                        Form {
-                            Text("**Produit à vendre:** \r \(type) \r \(etat) \r \(prix)")
-                                .multilineTextAlignment(.center)
-                            
-                            Picker("Type de produit", selection: $type) {
-                                ForEach(typeProduit, id: \.self) {
-                                    Text($0)
-                                }
-                            }
-                            Picker("Etat", selection: $etat) {
-                                ForEach(etatDeProduit, id: \.self) {
-                                    Text($0)
-                                }
-                            }
-                            HStack{
-                                VStack{
-                                    Picker("Prix", selection: $prix) {
-                                        ForEach(prixMinimal, id: \.self) {
-                                            Text($0)
-                                        }
-                                    }
-                                }
-                            }
-                            Section(header: Text("Nom")) {
-                                TextField("Nom", text: $nom)
-                                
-                            }
-                            Button(action: {
-                                
-                                
-                            }, label: {
-                                ZStack{
-                                    Text("Publier")
-                                        .fontWeight(.bold)
-                                        .foregroundColor(GMColor.textPrimary)
-                                    Rectangle().frame(width: 150, height: 50).cornerRadius(GMRadius.button)
-                                        .foregroundColor(GMColor.brandSlate)
-                                        .opacity(0.5)
-                                }
-                            })
-                            .navigationBarTitle("Publier une vente", displayMode: .inline)
-                        }
-                        Button(action: {
-                            showSheet.toggle()
-                            
-                        }, label: {
-                            Image(systemName: "plus.circle.fill")
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
-                                .frame(width:geometry.size.width/7-8, height: geometry.size.width/7-8)
-                                .foregroundColor(GMColor.textPrimary)
-                                .opacity(0.9)
-                        })
-                        .offset(y: geometry.size.height / 50)
-                        
-                    }
-                    .sheet(isPresented: $showSheet, content: {
-                        PageLocation()
-                    })
-                }
-            }
-        }
-    }
+    var body: some View { GMPublishForm(titre: "Vendre un jeu", sousTitre: "Décris ton produit en quelques touches", action: "Publier l'annonce") }
 }
 
-
-struct Vente_Previews: PreviewProvider {
-    static var previews: some View {
-        PageVente()
-    }
-}
-
-
+struct PageVente_Previews: PreviewProvider { static var previews: some View { PageVente() } }
