@@ -46,7 +46,6 @@
 		9B690B0829CDFC44000BA017 /* Recherche.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recherche.swift; sourceTree = "<group>"; };
 		9B690B0A29CE494F000BA017 /* Article.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Article.swift; sourceTree = "<group>"; };
 		9B6D38D229CDAA0900064C51 /* Caroussel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Caroussel.swift; sourceTree = "<group>"; };
-		9B6D38D629CDBB5200064C51 /* Poiret_One */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Poiret_One; sourceTree = "<group>"; };
 		9B6D38D829CDBCB400064C51 /* CustomFonts-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "CustomFonts-Info.plist"; sourceTree = "<group>"; };
 		9BC2F1AE29B668AA0060E691 /* GameMatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GameMatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9BC2F1B129B668AA0060E691 /* mcSwiftUIApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mcSwiftUIApp.swift; sourceTree = "<group>"; };
@@ -111,7 +110,6 @@
 				9B2CA95329CB00EE002E4FF1 /* Accueil.swift */,
 				9BC2F1C329B74A5A0060E691 /* Jeux.swift */,
 				9B690B0A29CE494F000BA017 /* Article.swift */,
-				9B6D38D629CDBB5200064C51 /* Poiret_One */,
 				9B2CA95229C89795002E4FF1 /* MyPlayground.test.playground */,
 				9B2CA94F29C45E99002E4FF1 /* MyPlayground.playground */,
 				9B601A8529B8CC2A00E3E0AD /* Assets.xcassets */,
