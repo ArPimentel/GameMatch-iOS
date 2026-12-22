@@ -11,10 +11,9 @@ struct PageLocation: View {
                 GMSectionHeader(title: "Période de location")
                 DatePicker("Début", selection: $debut, displayedComponents: .date)
                 DatePicker("Fin", selection: $fin, in: debut..., displayedComponents: .date)
-                HStack(spacing: 8) { GMChip(text: "Remise en main propre", selected: true); GMChip(text: "Caution à convenir") }
+                HStack(spacing: 8) { GMChip(title: "Remise en main propre", isSelected: true); GMChip(title: "Caution à convenir") }
             }.gmCard().padding(20)
         }.background(GMColor.background.ignoresSafeArea())
     }
 }
-
 struct PageLocation_Previews: PreviewProvider { static var previews: some View { PageLocation() } }
