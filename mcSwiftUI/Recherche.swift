@@ -1,56 +1,42 @@
-//
-//  APPBAR.swift
-//  PROJET GAMEMATCH
-//
-//  Created by apprenant53 on 23/03/2023.
-//
-
+// Recherche.swift — GameMatch (Direction A)
 import SwiftUI
+
 struct Recherche: View {
-    @State var  text = ""
-
+    @State private var texte = ""
+    @State private var console = "Toutes"
+    private let consoles = ["Toutes", "PS5", "Xbox", "Switch", "PC"]
+    private var resultats: [Jeux] {
+        tabJeux2.filter { texte.isEmpty || $0.title.localizedCaseInsensitiveContains(texte) || $0.category.localizedCaseInsensitiveContains(texte) }
+    }
     var body: some View {
-    
-        NavigationView() {
-            //DEBUT APPBAR CODE
-            
-            VStack {
-          
-                Rectangle().opacity(0).searchable(text: $text, placement: /*@START_MENU_TOKEN@*/.automatic/*@END_MENU_TOKEN@*/)
-                .frame(width: 300, height: 44).foregroundColor(GMColor.textSecondary).cornerRadius(GMRadius.button)
-                List(ConsoleList) { ListConsole in
-                    NavigationLink(destination:
-                                    TestbarreRecherche_2(meteoParam: m1), label: {
-                        Image(systemName: ListConsole.imageName)
-                        Text(ListConsole.name)
-                    })
-                }
-                Caroussel(listeJeux: tabJeux2, text: "Sugestions d'articles")
-
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    GMSectionHeader(title: "Rechercher un jeu", subtitle: "Suggestions d'articles de la communauté")
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) {
+                            ForEach(consoles, id: \.self) { item in
+                                Button { console = item } label: { GMChip(text: item, selected: console == item) }.buttonStyle(.plain)
+                            }
+                        }
+                    }
+                    if resultats.isEmpty {
+                        Text("Aucun jeu ne correspond à ta recherche.").foregroundStyle(GMColor.textSecondary).gmCard()
+                    } else {
+                        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 14) {
+                            ForEach(resultats) { jeux in
+                                GMProductCard(title: jeux.title, subtitle: jeux.category, imageName: jeux.image, price: String(format: "%.2f €", jeux.price), tag: console == "Toutes" ? nil : console)
+                            }
+                        }
+                    }
+                }.padding(16)
             }
-            
-            //  FIN LISTE
-            .navigationBarTitle("Recherche", displayMode: .inline)
-            .background(GMColor.background)
-            .accentColor(GMColor.action)
+            .background(GMColor.background.ignoresSafeArea())
+            .navigationTitle("Recherche")
+            .navigationBarTitleDisplayMode(.inline)
+            .searchable(text: $texte, prompt: "Nom du jeu ou catégorie")
         }
-
-    }
-}
-struct Recherche_Previews: PreviewProvider {
-    static var previews: some View {
-        Recherche()
     }
 }
 
-//class host: UIHostingController<ContentView> {
-//    override var preferredStatusBarStyle: UIStatusBarStyle {
-//        return .lightContent
-//    }
-//}
-
-
-
-
-//FIN APPBAR CODE BOTTOM
-
+struct Recherche_Previews: PreviewProvider { static var previews: some View { Recherche() } }
