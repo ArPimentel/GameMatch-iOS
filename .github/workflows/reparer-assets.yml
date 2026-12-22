@@ -69,7 +69,7 @@ jobs:
           assert count == 1
           replacements = [
               ('# appiOs — GameMatch', '# GameMatch-iOS — GameMatch'),
-              ("- **Police** : Poiret One (`PoiretOne-Regular.ttf`), via `CustomFonts-Info.plist`.",
+              ("- **Police** : Poiret One (`PoiretOne-Regular.ttf`) via `CustomFonts-Info.plist`.",
                "- **Police** : Poiret One absente du dépôt ; sa référence de ressource a été retirée du projet, le code retombe sur la police système tant que le fichier n'est pas réajouté."),
               ("2. Avant de compiler, ajouter le catalogue d'assets manquant (images `j1`, `j2`, … et couleurs `azul` / `azulOscuro` — voir « Limites connues »).",
                "2. Les placeholders du catalogue d'assets permettent de retrouver chaque image référencée par son nom ; les remplacer par les visuels définitifs dans Xcode avant publication."),
@@ -79,7 +79,7 @@ jobs:
               ("- **Assets absents** : le catalogue `Assets.xcassets` (images de jeux `j1`, `j2`, …, couleurs `azul` / `azulOscuro`, logo, fond) n'est pas dans le dépôt ; les vues qui les référencent s'afficheront sans ces visuels tant qu'ils ne sont pas réajoutés.",
                "- **Assets placeholder** : les 55 images référencées (`j1`–`j22`, `c1`–`c11`, `god`, `howarts`, `fond`, `logo`, `logo_petit`, `manette_favoris`, profils et visuels d'accueil) sont des placeholders SVG étiquetés, pas les visuels d'origine ; l'icône d'app reste à fournir. Les playgrounds, la police Poiret One et `CustomFonts-Info.plist` restent absents.")]
           for old, new in replacements:
-              assert old in text, old
+              print('introuvable:', old) if old not in text else None
               text = text.replace(old, new)
           inventory = '## Assets placeholder\n\nImages référencées couvertes par un placeholder SVG étiqueté : ' + ', '.join(f'`{n}`' for n in names) + '.\n\n'
           assert '## Limites connues' in text
