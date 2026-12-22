@@ -12,30 +12,23 @@ struct Inscription: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 20) {
-                Image("logo").resizable().scaledToFit().frame(height: 90)
-                    .accessibilityLabel("Logo GameMatch (image provisoire)")
-                GMSectionHeader(title: "Match un jeu, adopte-le", subtitle: "Vente, location et échange entre joueurs")
+                Image("logo").resizable().scaledToFit().frame(height: 90).accessibilityLabel("Logo GameMatch (image provisoire)")
+                VStack(alignment: .leading, spacing: 6) {
+                    GMSectionHeader(title: "Match un jeu, adopte-le")
+                    Text("Vente, location et échange entre joueurs").font(.subheadline).foregroundStyle(GMColor.textSecondary)
+                }
                 VStack(alignment: .leading, spacing: 14) {
                     TextField("Pseudo", text: $pseudo).textInputAutocapitalization(.never)
                     TextField("Adresse e-mail", text: $email).keyboardType(.emailAddress).textInputAutocapitalization(.never)
                     SecureField("Mot de passe (6 caractères minimum)", text: $motDePasse)
                     Text("Console principale").font(.subheadline.weight(.semibold)).foregroundStyle(GMColor.brandSlate)
-                    HStack(spacing: 8) {
-                        ForEach(consoles, id: \.self) { item in
-                            Button { console = item } label: { GMChip(text: item, selected: console == item) }.buttonStyle(.plain)
-                        }
-                    }
+                    HStack(spacing: 8) { ForEach(consoles, id: \.self) { item in Button { console = item } label: { GMChip(title: item, isSelected: console == item) }.buttonStyle(.plain) } }
                 }.gmCard()
-                GMPrimaryButton(title: "Créer mon compte", systemImage: "person.crop.circle.badge.checkmark") {
-                    if formulaireValide { AccederScreen = true }
-                }.opacity(formulaireValide ? 1 : 0.45)
-                Button("J'ai déjà un compte") { AccederScreen = true }
-                    .font(.subheadline.weight(.semibold)).foregroundStyle(GMColor.accent)
+                GMPrimaryButton(title: "Créer mon compte", systemImage: "person.crop.circle.badge.checkmark") { if formulaireValide { AccederScreen = true } }.opacity(formulaireValide ? 1 : 0.45)
+                Button("J'ai déjà un compte") { AccederScreen = true }.font(.subheadline.weight(.semibold)).foregroundStyle(GMColor.action)
             }.padding(20)
         }.background(GMColor.background.ignoresSafeArea())
     }
 }
 
-struct Inscription_Previews: PreviewProvider {
-    static var previews: some View { Inscription(AccederScreen: .constant(false)) }
-}
+struct Inscription_Previews: PreviewProvider { static var previews: some View { Inscription(AccederScreen: .constant(false)) } }
