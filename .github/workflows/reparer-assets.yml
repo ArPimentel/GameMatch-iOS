@@ -69,7 +69,7 @@ jobs:
           assert count == 1
           replacements = [
               ('# appiOs — GameMatch', '# GameMatch-iOS — GameMatch'),
-              ("- **Police** : Poiret One (`PoiretOne-Regular.ttf`), déclarée dans `CustomFonts-Info.plist`.",
+              ("- **Police** : Poiret One (`PoiretOne-Regular.ttf`), via `CustomFonts-Info.plist`.",
                "- **Police** : Poiret One absente du dépôt ; sa référence de ressource a été retirée du projet, le code retombe sur la police système tant que le fichier n'est pas réajouté."),
               ("2. Avant de compiler, ajouter le catalogue d'assets manquant (images `j1`, `j2`, … et couleurs `azul` / `azulOscuro` — voir « Limites connues »).",
                "2. Les placeholders du catalogue d'assets permettent de retrouver chaque image référencée par son nom ; les remplacer par les visuels définitifs dans Xcode avant publication."),
