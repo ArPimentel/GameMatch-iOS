@@ -1,8 +1,8 @@
-# appiOs — GameMatch (prototype iOS SwiftUI)
+# GameMatch-iOS — GameMatch (prototype iOS SwiftUI)
 
 Prototype d'application iOS réalisé en mars 2023 (projet d'apprentissage, en équipe) autour des jeux vidéo : **vente, location et échange** de jeux et consoles entre utilisateurs, avec profils et messagerie.
 
-> État honnête : c'est un prototype d'interface avec des données d'exemple codées en dur (aucun backend, aucune persistance). En l'état du dépôt, le projet **ne compile probablement pas tel quel** : le catalogue d'assets (`Assets.xcassets`, images `j1`…, couleurs `azul`, `azulOscuro`, logo, fond) et les playgrounds référencés dans le projet Xcode sont absents du dépôt, et les fichiers Swift sont à la racine alors que le groupe Xcode attend un dossier `mcSwiftUI/` (présent mais vide). Il faut restaurer les assets et replacer les sources dans le groupe pour relancer le projet.
+> État honnête : les images d'origine sont absentes du dépôt. Un catalogue `mcSwiftUI/Assets.xcassets` fournit désormais des placeholders SVG étiquetés pour chaque nom référencé (aucune fausse photo), ainsi que les couleurs `azul`, `azulOscuro`, `gray` et `AccentColor`. Les sources Swift restent à la racine alors que le projet Xcode les attend dans le groupe `mcSwiftUI/` ; les playgrounds, la police Poiret One et `CustomFonts-Info.plist` restent absents. La compilation Xcode n'a pas été vérifiée ici.
 
 ## Fonctionnalités présentes dans le code
 
@@ -51,6 +51,10 @@ Prérequis : un Mac avec Xcode (le projet ne peut pas être compilé sous Linux/
 ├── ViewRouter.swift         # état de navigation
 └── PoiretOne-Regular.ttf    # police personnalisée
 ```
+
+## Assets placeholder
+
+Images référencées couvertes par un placeholder SVG étiqueté : `j1`, `j2`, `j3`, `j4`, `j5`, `j6`, `j7`, `j8`, `j9`, `j10`, `j11`, `j12`, `j13`, `j14`, `j15`, `j16`, `j17`, `j18`, `j19`, `j20`, `j21`, `j22`, `c1`, `c2`, `c3`, `c4`, `c5`, `c6`, `c7`, `c8`, `c9`, `c10`, `c11`, `god`, `howarts`, `fond`, `ACNH`, `just_dance`, `sims`, `minecraft`, `cyberpunk`, `assassins_creed`, `cardi_b`, `chelsea`, `maduro`, `logo_petit`, `manette_favoris`, `logo`, `MK8`, `GTA`, `zelda`, `onizuka`, `jean_bon`, `itachi`, `yahiko`.
 
 ## Limites connues
 
