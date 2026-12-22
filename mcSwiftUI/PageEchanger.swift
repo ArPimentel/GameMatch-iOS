@@ -9,10 +9,9 @@ struct PageEchanger: View {
             VStack(alignment: .leading, spacing: 10) {
                 GMSectionHeader(title: "Je recherche")
                 TextField("Jeu ou console recherché", text: $recherche)
-                HStack(spacing: 8) { GMChip(text: "Échange équitable", selected: true); GMChip(text: "Remise en main propre") }
+                HStack(spacing: 8) { GMChip(title: "Échange équitable", isSelected: true); GMChip(title: "Remise en main propre") }
             }.gmCard().padding(20)
         }.background(GMColor.background.ignoresSafeArea())
     }
 }
-
 struct PageEchanger_Previews: PreviewProvider { static var previews: some View { PageEchanger() } }
