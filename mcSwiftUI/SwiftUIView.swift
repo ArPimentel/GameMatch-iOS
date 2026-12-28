@@ -1,5 +1,4 @@
-// SwiftUIView.swift — GameMatch
+// Ancien écran remplacé par la nouvelle interface GameMatch.
+// Voir ContenView.swift, Accueil.swift, ProfilsMatch.swift,
+// ViewMessage.swift, Profil.swift et PageVente.swift.
 import SwiftUI
-
-// Ancien brouillon calendrier entièrement commenté, retiré.
-// Les vues de l'app vivent dans leurs fichiers dédiés (Accueil, Recherche, Profil…).

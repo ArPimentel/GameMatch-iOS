@@ -1,37 +1,89 @@
-// PageVente.swift — GameMatch (Direction A)
 import SwiftUI
 
-let typeProduit = ["Console", "Jeu vidéo", "Manette", "Casque virtuel"]
-let etatDeProduit = ["Neuf", "Très bon état", "Bon état", "Satisfaisant"]
-let prixMinimal = ["10 €", "15 €", "20 €", "25 €", "30 €", "40 €", "50 €"]
+struct PublierView: View {
+    @EnvironmentObject var store: GameMatchStore
+    @Binding var tab: GMTab
+    @State private var type: OfferType = .vente
+    @State private var title = ""
+    @State private var platform = "PS5"
+    @State private var price = ""
+    @State private var confirmation = ""
 
-/// Formulaire de publication partagé (vente, location, échange).
-struct GMPublishForm: View {
-    let titre: String
-    let sousTitre: String
-    let action: String
-    @State private var nom = ""
-    @State private var type = typeProduit[1]
-    @State private var etat = etatDeProduit[1]
-    @State private var prix = prixMinimal[2]
-    @State private var publie = false
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                VStack(alignment: .leading, spacing: 6) { GMSectionHeader(title: titre); Text(sousTitre).font(.subheadline).foregroundStyle(GMColor.textSecondary) }
-                VStack(alignment: .leading, spacing: 14) {
-                    TextField("Nom du produit", text: $nom)
-                    Picker("Type de produit", selection: $type) { ForEach(typeProduit, id: \.self) { Text($0) } }
-                    Picker("État", selection: $etat) { ForEach(etatDeProduit, id: \.self) { Text($0) } }
-                    Picker("Prix", selection: $prix) { ForEach(prixMinimal, id: \.self) { Text($0) } }
-                }.gmCard()
-                HStack(spacing: 8) { GMChip(title: type, isSelected: true); GMChip(title: etat); GMPriceBadge(price: prix) }
-                if publie { Label("Annonce prête : \(nom.isEmpty ? type : nom) — \(etat), \(prix).", systemImage: "checkmark.circle.fill").foregroundStyle(GMColor.online).gmCard() }
-                GMPrimaryButton(title: action, systemImage: "paperplane.fill") { publie = true }
-            }.padding(20)
-        }.background(GMColor.background.ignoresSafeArea())
+            VStack(alignment: .leading, spacing: 20) {
+                HStack(spacing: 14) {
+                    MegaDrivePad(width: 84)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("Publier une annonce")
+                            .font(.title2.bold())
+                        Text("Vente, location ou échange")
+                            .foregroundColor(GMColor.textSecondary)
+                    }
+                }
+
+                Picker("Type", selection: $type) {
+                    ForEach(OfferType.allCases) { offer in
+                        Text(offer.rawValue).tag(offer)
+                    }
+                }
+                .pickerStyle(.segmented)
+
+                GMTextField(title: "Titre du jeu", text: $title)
+
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Plateforme")
+                        .font(.caption)
+                        .foregroundColor(GMColor.textSecondary)
+                    Picker("Plateforme", selection: $platform) {
+                        ForEach(["PS5", "PS4", "Switch", "Xbox", "Rétro"], id: \.self) {
+                            Text($0).tag($0)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                }
+
+                if type != .echange {
+                    GMTextField(title: type == .vente ? "Prix (€)" : "Prix par semaine (€)",
+                                text: $price, keyboard: .numberPad)
+                }
+
+                if type != .vente {
+                    HStack {
+                        Image(systemName: "shield.fill")
+                            .foregroundColor(GMColor.cyan)
+                        Text("Caution : 200 €, remboursée au retour du jeu.")
+                    }
+                    .padding(16)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .gmCard()
+                }
+
+                if !confirmation.isEmpty {
+                    Text(confirmation)
+                        .foregroundColor(GMColor.cyan)
+                        .fontWeight(.semibold)
+                }
+
+                GMPrimaryButton(title: "Publier", systemImage: "plus.circle.fill") {
+                    publish()
+                }
+            }
+            .padding(18)
+        }
+    }
+
+    private func publish() {
+        let cleanTitle = title.trimmingCharacters(in: .whitespaces)
+        guard !cleanTitle.isEmpty else {
+            confirmation = "Donne un titre à ton jeu."
+            return
+        }
+        store.publish(title: cleanTitle, platform: platform, type: type,
+                      price: Int(price) ?? 0)
+        confirmation = "Annonce publiée, visible dans l'accueil."
+        title = ""
+        price = ""
+        tab = .accueil
     }
 }
-
-struct PageVente: View { var body: some View { GMPublishForm(titre: "Vendre un jeu", sousTitre: "Décris ton produit en quelques touches", action: "Publier l'annonce") } }
-struct PageVente_Previews: PreviewProvider { static var previews: some View { PageVente() } }

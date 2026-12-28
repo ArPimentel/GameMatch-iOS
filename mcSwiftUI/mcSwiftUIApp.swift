@@ -1,17 +1,13 @@
-//
-//  mcSwiftUIApp.swift
-//  mcSwiftUI
-//
-//  Created by apprenant71 on 06/03/2023.
-//
-
 import SwiftUI
 
 @main
 struct mcSwiftUIApp: App {
+    @StateObject private var store = GameMatchStore()
+
     var body: some Scene {
         WindowGroup {
-        ContentView(viewRouter: ViewRouter())
+            ContentView()
+                .environmentObject(store)
         }
     }
 }

@@ -1,5 +1,4 @@
-// StructTabBar.swift — GameMatch
+// Ancien écran remplacé par la nouvelle interface GameMatch.
+// Voir ContenView.swift, Accueil.swift, ProfilsMatch.swift,
+// ViewMessage.swift, Profil.swift et PageVente.swift.
 import SwiftUI
-
-// Ancien doublon du point d'entrée App, retiré pour éviter deux App.
-// La navigation par onglets vit dans ContenView.swift (TabView + ViewRouter).

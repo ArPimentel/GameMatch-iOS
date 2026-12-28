@@ -6,5 +6,7 @@
 	<array>
 		<string>PoiretOne-Regular.ttf</string>
 	</array>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>GameMatch utilise ta position seulement pour calculer la distance avec les gamers de ta ville. Ton adresse exacte n'est jamais publique : la carte montre une zone approximative.</string>
 </dict>
 </plist>

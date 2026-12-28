@@ -1,21 +1,4 @@
-// Caroussel.swift — GameMatch (Direction A)
+// Ancien écran remplacé par la nouvelle interface GameMatch.
+// Voir ContenView.swift, Accueil.swift, ProfilsMatch.swift,
+// ViewMessage.swift, Profil.swift et PageVente.swift.
 import SwiftUI
-
-struct Caroussel: View {
-    var listeJeux: [Jeux]
-    var text: String
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            GMSectionHeader(title: text).padding(.horizontal, 16)
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(alignment: .top, spacing: 14) {
-                    ForEach(listeJeux) { jeux in
-                        GMProductCard(title: jeux.title, imageName: jeux.image, subtitle: "\(jeux.category) · PEGI \(jeux.ageLimit)", price: String(format: "%.2f €", jeux.price))
-                    }
-                }.padding(.horizontal, 16)
-            }
-        }
-    }
-}
-
-struct Caroussel_Previews: PreviewProvider { static var previews: some View { Caroussel(listeJeux: tabJeux1, text: "Meilleurs ventes") } }
