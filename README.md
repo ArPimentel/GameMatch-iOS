@@ -1,5 +1,7 @@
 # Pixolien — iOS
 
+![Logo Pixolien](docs/pixolien-logo.svg)
+
 **Pixolien** (pixel + lien) — prototype iOS SwiftUI (mars 2023, projet d'apprentissage en équipe) : **pas une boutique, une communauté de gamers qui vendent, louent, achètent et échangent leurs jeux entre eux** — swipe, match, discussion, puis rendez-vous près de chez soi. Bêta gratuite à Lille d’abord. Profils, matchs et messagerie de démonstration.
 
 ## Direction A (DesignSystem)
