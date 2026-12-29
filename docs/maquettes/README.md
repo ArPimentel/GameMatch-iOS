@@ -1,6 +1,6 @@
 # Maquettes Pixolien — direction A (clair rafraîchi)
 
-Direction validée par Arturo le 22 décembre 2026, à partir des maquettes Figma « Pixolien V2 - iPhone 14 » et de la mémoire esthétique de l'app SwiftUI (ardoise de marque, Poiret One).
+Maquettes Figma « Pixolien V2 - iPhone 14 », ardoise de marque et Poiret One.
 
 - `gamematch-accueil-direction-a.png` — accueil : chips Vente/Location/Échange, cartes produit prix en pastille, gamers proches.
 - `gamematch-profil-direction-a.png` — profil gamer : avatar initiales, note, message/favori pleine largeur.

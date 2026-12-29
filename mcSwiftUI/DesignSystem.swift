@@ -1,8 +1,8 @@
 //
 //  DesignSystem.swift
-//  GameMatch — Direction A « clair rafraîchi » (validée par Arturo le 22/12/2026)
-//  Tokens issus des maquettes Figma GameMatch V2 + mémoire esthétique de l'app
-//  (ardoise de marque, Poiret One). Cyan = seule couleur d'action.
+//  Pixolien — Direction A « clair rafraîchi »
+//  Tokens des maquettes Figma Pixolien V2 (ardoise de marque, Poiret One).
+//  Cyan = seule couleur d'action.
 //
 
 import SwiftUI
