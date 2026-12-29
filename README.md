@@ -1,6 +1,6 @@
-# GameMatch-iOS
+# Pixolien — iOS
 
-Prototype iOS SwiftUI (mars 2023, projet d'apprentissage en équipe) : **vente, location et échange** de jeux vidéo entre joueurs, avec profils, matchs et messagerie de démonstration.
+**Pixolien** (pixel + lien) — prototype iOS SwiftUI (mars 2023, projet d'apprentissage en équipe) : **vente, location et échange** de jeux vidéo entre joueurs, avec profils, matchs et messagerie de démonstration.
 
 ## Direction A (DesignSystem)
 
