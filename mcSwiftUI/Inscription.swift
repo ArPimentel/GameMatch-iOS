@@ -1,4 +1,4 @@
-// Inscription.swift — GameMatch (Direction A)
+// Inscription.swift — Pixolien (Direction A)
 import SwiftUI
 
 struct Inscription: View {
@@ -12,10 +12,10 @@ struct Inscription: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 20) {
-                Image("logo").resizable().scaledToFit().frame(height: 90).accessibilityLabel("Logo GameMatch (image provisoire)")
+                Image("logo").resizable().scaledToFit().frame(height: 90).accessibilityLabel("Logo Pixolien (image provisoire)")
                 VStack(alignment: .leading, spacing: 6) {
                     GMSectionHeader(title: "Match un jeu, adopte-le")
-                    Text("Vente, location et échange entre joueurs").font(.subheadline).foregroundStyle(GMColor.textSecondary)
+                    Text("Vente, location, achat et échange entre gamers").font(.subheadline).foregroundStyle(GMColor.textSecondary)
                 }
                 VStack(alignment: .leading, spacing: 14) {
                     TextField("Pseudo", text: $pseudo).textInputAutocapitalization(.never)

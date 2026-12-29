@@ -1,4 +1,4 @@
-// Accueil.swift — GameMatch (Direction A)
+// Accueil.swift — Pixolien (Direction A)
 import SwiftUI
 
 struct Accueil: View {
@@ -18,7 +18,7 @@ struct Accueil: View {
                     GMPrimaryButton(title: "Publier un jeu", systemImage: "plus.circle.fill") { showSheet = true }.padding(.horizontal, 16)
                 }.padding(.vertical, 16)
             }.background(GMColor.background.ignoresSafeArea())
-            .navigationTitle("GameMatch").navigationBarTitleDisplayMode(.inline)
+            .navigationTitle("Pixolien").navigationBarTitleDisplayMode(.inline)
             .sheet(isPresented: $showSheet) { PageVente() }
         }
     }
