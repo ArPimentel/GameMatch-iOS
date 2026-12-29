@@ -2,24 +2,18 @@
 
 ![Logo Pixolien](docs/pixolien-logo.svg)
 
-**Pixolien** (pixel + lien) — application iOS SwiftUI : **pas une boutique, une communauté de gamers qui vendent, louent, achètent et échangent leurs jeux entre eux** — swipe, match, discussion, puis rendez-vous près de chez soi. Bêta gratuite à Lille d’abord. Profils, matchs et messagerie de démonstration.
+Je développe **Pixolien** en SwiftUI. Mon idée est simple : pas une boutique, mais une communauté de gamers qui vendent, louent, achètent et échangent leurs jeux entre eux. Tu swipes, tu matches, tu discutes, puis vous vous retrouvez près de chez toi. Je lance la bêta gratuite à Lille d’abord.
 
-## Direction A (DesignSystem)
+## Ce que je construis
 
-Les vues utilisent les composants de `mcSwiftUI/DesignSystem.swift` : `gmCard()`, `GMChip`, `GMPrimaryButton`, `GMSectionHeader`, `GMPriceBadge`, `GMProductCard`, `GMGamerCard` — Accueil, Recherche, Inscription, Publier (vente/location/échange), Messages, Profil et ProfilsMatch.
+Je reprends dans l’app les écrans que j’ai dessinés pour Pixolien : accueil, recherche, inscription, publication d’un jeu en vente, location ou échange, messages, profil et matchs.
 
-## Maquettes
+## Écrans
 
-![Accueil](docs/maquettes/accueil-direction-a.png)
-![Recherche](docs/maquettes/recherche-direction-a.png)
-![Profil](docs/maquettes/profil-direction-a.png)
+![Accueil](docs/maquettes/gamematch-accueil-direction-a.png)
+![Recherche](docs/maquettes/gamematch-recherche-direction-a.png)
+![Profil](docs/maquettes/gamematch-profil-direction-a.png)
 
-Écrans de l’application.
+## Essayer le projet
 
-## Lancer
-
-Ouvrir `mcSwiftUI.xcodeproj` dans Xcode, choisir un simulateur iPhone, Run. Aucun compte et aucune donnée réelle dans l’aperçu.
-
-## Aperçu
-
-Profils, matchs et messagerie de démonstration, sans compte ni donnée réelle.
+Ouvre `mcSwiftUI.xcodeproj` dans Xcode, choisis un simulateur iPhone, puis lance le projet. Les profils, les matchs et les messages sont des exemples : aucun compte et aucune donnée réelle.
