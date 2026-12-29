@@ -1,7 +1,7 @@
 //
 //  DesignSystem.swift
-//  Pixolien — Direction A « clair rafraîchi »
-//  Tokens des maquettes Figma Pixolien V2 (ardoise de marque, Poiret One).
+//  Pixolien
+//  Je garde ici mes couleurs, mes espacements et mes composants.
 //  Cyan = seule couleur d'action.
 //
 

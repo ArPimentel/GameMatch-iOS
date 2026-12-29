@@ -18,7 +18,7 @@ struct Jeux: Identifiable  {
     let ageLimit: Int
     
 }
-let vg1 = Jeux(title: "God of War: Racknarok", image: "j1", category: "FPS", price: 19.9, euro:"acheter", ageLimit: 16)
+let vg1 = Jeux(title: "God of War Ragnarök", image: "j1", category: "FPS", price: 19.9, euro:"acheter", ageLimit: 16)
 let vg2 = Jeux(title: "Zelda", image: "j2", category: "aventure", price: 59.9, euro:"acheter", ageLimit: 7)
 let vg3 = Jeux(title: "Counter-Strike", image: "j3", category: "FPS", price: 19.9, euro:"acheter", ageLimit: 16)
 let vg4 = Jeux(title: "Zelda", image: "j4", category: "aventure", price: 40.9, euro:"acheter", ageLimit: 7)
@@ -51,7 +51,7 @@ let vgE8 = Jeux(title: "Zelda", image: "j15", category: "aventure", price:5, eur
 let vgE9 = Jeux(title: "Counter-Strike", image: "j14", category: "FPS", price:5, euro:"/ Semaine", ageLimit: 16)
 let tabJeux4 =  [vgE1, vgE2, vgE3, vgE4, vgE5, vgE6, vgE7, vgE8, vgE9]
 
-let ArtRe1 = Jeux(title: "God of War: Racknarok", image: "j17", category: "FPS", price: 29.9, euro:"€", ageLimit: 16)
+let ArtRe1 = Jeux(title: "God of War Ragnarök", image: "j17", category: "FPS", price: 29.9, euro:"€", ageLimit: 16)
 let ArtRe2 = Jeux(title: "Zelda", image: "j18", category: "aventure", price: 36.9, euro:"€", ageLimit: 7)
 let ArtRe3 = Jeux(title: "Counter-Strike", image: "j19", category: "FPS", price: 20.9, euro:"€", ageLimit: 16)
 let ArtRe4 = Jeux(title: "Zelda", image: "j22", category: "aventure", price: 20, euro:"€", ageLimit: 7)

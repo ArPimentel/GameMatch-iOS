@@ -1,4 +1,4 @@
-// Caroussel.swift — GameMatch (Direction A)
+// Caroussel.swift — Pixolien
 import SwiftUI
 
 struct Caroussel: View {
@@ -18,4 +18,4 @@ struct Caroussel: View {
     }
 }
 
-struct Caroussel_Previews: PreviewProvider { static var previews: some View { Caroussel(listeJeux: tabJeux1, text: "Meilleurs ventes") } }
+struct Caroussel_Previews: PreviewProvider { static var previews: some View { Caroussel(listeJeux: tabJeux1, text: "Jeux près de toi") } }

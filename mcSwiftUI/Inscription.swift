@@ -1,4 +1,4 @@
-// Inscription.swift — Pixolien (Direction A)
+// Inscription.swift — Pixolien
 import SwiftUI
 
 struct Inscription: View {
@@ -12,9 +12,9 @@ struct Inscription: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 20) {
-                Image("logo").resizable().scaledToFit().frame(height: 90).accessibilityLabel("Logo Pixolien (image provisoire)")
+                Image("logo").resizable().scaledToFit().frame(height: 90).accessibilityLabel("Logo Pixolien")
                 VStack(alignment: .leading, spacing: 6) {
-                    GMSectionHeader(title: "Match un jeu, adopte-le")
+                    GMSectionHeader(title: "Trouve des gamers près de toi")
                     Text("Vente, location, achat et échange entre gamers").font(.subheadline).foregroundStyle(GMColor.textSecondary)
                 }
                 VStack(alignment: .leading, spacing: 14) {

@@ -1,4 +1,4 @@
-// ViewMessage.swift — GameMatch (Direction A)
+// ViewMessage.swift — Pixolien
 import SwiftUI
 
 struct ChatMessage: Identifiable { let id = UUID(); let texte: String; let deMoi: Bool }
@@ -9,7 +9,7 @@ struct ViewMessage: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             GMSectionHeader(title: "Messages")
-            Text("Conversation de démonstration, sans envoi réseau").font(.subheadline).foregroundStyle(GMColor.textSecondary)
+            Text("Vous discutez avant de vous retrouver").font(.subheadline).foregroundStyle(GMColor.textSecondary)
             HStack(spacing: 8) { GMChip(title: "Vente", isSelected: true); GMChip(title: "Remise en main propre") }
             ScrollView { VStack(spacing: 10) { ForEach(messages) { message in HStack { if message.deMoi { Spacer() }; Text(message.texte).padding(12).foregroundStyle(message.deMoi ? Color.white : GMColor.brandSlate).background(message.deMoi ? GMColor.action : GMColor.actionSoft).clipShape(RoundedRectangle(cornerRadius: 16)); if !message.deMoi { Spacer() } } } } }
             HStack(spacing: 10) {
