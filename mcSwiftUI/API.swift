@@ -121,7 +121,8 @@ final class PixolienAPI {
             // « + » voudrait dire « espace » pour le serveur.
             parts.percentEncodedQuery = parts.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
         }
-        var request = URLRequest(url: parts.url!, timeoutInterval: 30)
+        // Le serveur gratuit de Render s'endort : son réveil peut prendre une minute.
+        var request = URLRequest(url: parts.url!, timeoutInterval: 90)
         request.httpMethod = method
         request.httpBody = body
         if body != nil { request.setValue(contentType, forHTTPHeaderField: "Content-Type") }

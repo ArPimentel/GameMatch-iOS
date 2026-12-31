@@ -6,9 +6,9 @@
 	<array>
 		<string>PoiretOne-Regular.ttf</string>
 	</array>
-	<!-- Adresse du back-end. À remplacer par l'adresse https avant l'App Store. -->
+	<!-- Adresse du back-end sur Render. Pour un serveur local : http://localhost:3000 -->
 	<key>PixolienAPIURL</key>
-	<string>http://localhost:3000</string>
+	<string>https://pixolien-api.onrender.com</string>
 	<!-- Réseaux sociaux : un lien vide reste caché dans l'app. -->
 	<key>PixolienInstagramURL</key>
 	<string></string>
