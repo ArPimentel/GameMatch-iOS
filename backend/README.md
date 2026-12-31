@@ -38,6 +38,10 @@ Tout demande `Authorization: Bearer <jeton>`, sauf ceux marqués « public ».
 
 Une erreur a toujours la forme `{"error": "code", "message": "texte à afficher"}`.
 
+## Mettre en ligne sur Render
+
+Le fichier `render.yaml`, à la racine du dépôt, crée le serveur et la base. Dans Render : **New > Blueprint**, choisir ce dépôt, puis valider. L'adresse obtenue se met dans `CustomFonts-Info.plist`, clé `PixolienAPIURL`.
+
 ## Avant d'ouvrir la bêta
 
 - Héberger le serveur en https, avec des sauvegardes de la base.

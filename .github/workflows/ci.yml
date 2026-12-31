@@ -33,10 +33,12 @@ jobs:
           java-version: '21'
           cache: maven
       - run: mvn -B verify
-      - name: Démarrer le vrai serveur
+      - name: Démarrer l'image Docker comme sur Render
         run: |
-          java -jar target/api-0.0.1-SNAPSHOT.jar &
-          curl --retry 30 --retry-delay 2 --retry-connrefused -fsS http://localhost:3000/health
+          docker build -t pixolien-api .
+          docker run -d --name api --network host --memory 512m -e PORT=3000 -e DB_USERNAME -e DB_PASSWORD \
+            -e DATABASE_URL="postgresql://$DB_USERNAME:$DB_PASSWORD@localhost/pixolien_test" pixolien-api
+          curl --retry 30 --retry-delay 2 --retry-all-errors -fsS http://localhost:3000/health || { docker logs api; exit 1; }
   ios:
     runs-on: macos-latest
     steps:
