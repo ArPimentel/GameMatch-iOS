@@ -7,7 +7,7 @@ struct Profil: View {
     @State private var rating = 5; @State private var isLiked = false
     var body: some View {
         ScrollView { VStack(alignment: .leading, spacing: 18) {
-            GMGamerCard(name: name, imageName: profileImageName, subtitle: "\(city) · \(age) ans", tag: "Profil joueur")
+            GMGamerCard(initials: String(name.drop(while: { $0 == "@" }).prefix(2)).uppercased(), name: name, detail: "\(city) · \(age) ans", rating: "\(rating)")
             if !bio.isEmpty { Text(bio).foregroundStyle(GMColor.brandSlate).gmCard() }
             HStack(spacing: 8) { GMChip(title: city, isSelected: true); GMChip(title: "\(age) ans") }
             section(titre: "Mes jeux", elements: yourGames); section(titre: "Jeux favoris", elements: favoriteGames); section(titre: "Profils favoris", elements: favoriteProfiles)

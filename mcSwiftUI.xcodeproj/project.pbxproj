@@ -24,6 +24,10 @@
 		9BC2F1B929B668AB0060E691 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9BC2F1B829B668AB0060E691 /* Preview Assets.xcassets */; };
 		9BC2F1C029B67EAA0060E691 /* Inscription.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BC2F1BF29B67EAA0060E691 /* Inscription.swift */; };
 		9BC2F1C429B74A5A0060E691 /* Jeux.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BC2F1C329B74A5A0060E691 /* Jeux.swift */; };
+		A1F000012F10000000B0A001 /* API.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F000022F10000000B0A001 /* API.swift */; };
+		A1F001012F10000000B0A001 /* AppSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F001022F10000000B0A001 /* AppSession.swift */; };
+		A1F002012F10000000B0A001 /* LiveListings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F002022F10000000B0A001 /* LiveListings.swift */; };
+		A1F003012F10000000B0A001 /* LiveMatches.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F003022F10000000B0A001 /* LiveMatches.swift */; };
 		9BF226FC29D2E5F30030141A /* Profil.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BF226FB29D2E5F30030141A /* Profil.swift */; };
 		9BF2270429D473300030141A /* PageVente.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BF2270329D4732F0030141A /* PageVente.swift */; };
 		9BF2270629D484A70030141A /* ViewMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BF2270529D484A70030141A /* ViewMessage.swift */; };
@@ -54,6 +58,10 @@
 		9BC2F1B829B668AB0060E691 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		9BC2F1BF29B67EAA0060E691 /* Inscription.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Inscription.swift; sourceTree = "<group>"; };
 		9BC2F1C329B74A5A0060E691 /* Jeux.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Jeux.swift; sourceTree = "<group>"; };
+		A1F000022F10000000B0A001 /* API.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = API.swift; sourceTree = "<group>"; };
+		A1F001022F10000000B0A001 /* AppSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSession.swift; sourceTree = "<group>"; };
+		A1F002022F10000000B0A001 /* LiveListings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveListings.swift; sourceTree = "<group>"; };
+		A1F003022F10000000B0A001 /* LiveMatches.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveMatches.swift; sourceTree = "<group>"; };
 		9BF226FB29D2E5F30030141A /* Profil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Profil.swift; sourceTree = "<group>"; };
 		9BF2270329D4732F0030141A /* PageVente.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageVente.swift; sourceTree = "<group>"; };
 		9BF2270529D484A70030141A /* ViewMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewMessage.swift; sourceTree = "<group>"; };
@@ -99,6 +107,10 @@
 				9BF2270729D484CE0030141A /* Messages.swift */,
 				9BC2F1BF29B67EAA0060E691 /* Inscription.swift */,
 				9BF2270929D4868E0030141A /* ProfilsMatch.swift */,
+				A1F000022F10000000B0A001 /* API.swift */,
+				A1F001022F10000000B0A001 /* AppSession.swift */,
+				A1F002022F10000000B0A001 /* LiveListings.swift */,
+				A1F003022F10000000B0A001 /* LiveMatches.swift */,
 				9BF226FB29D2E5F30030141A /* Profil.swift */,
 				9B690B0629CDFC14000BA017 /* ArticlesRecherche.swift */,
 				9B690B0829CDFC44000BA017 /* Recherche.swift */,
@@ -208,6 +220,10 @@
 				9B690B0B29CE494F000BA017 /* Article.swift in Sources */,
 				9BC2F1C029B67EAA0060E691 /* Inscription.swift in Sources */,
 				9B6D38D329CDAA0900064C51 /* Caroussel.swift in Sources */,
+				A1F000012F10000000B0A001 /* API.swift in Sources */,
+				A1F001012F10000000B0A001 /* AppSession.swift in Sources */,
+				A1F002012F10000000B0A001 /* LiveListings.swift in Sources */,
+				A1F003012F10000000B0A001 /* LiveMatches.swift in Sources */,
 				9BF226FC29D2E5F30030141A /* Profil.swift in Sources */,
 				9B690B0329CDDC96000BA017 /* ViewRouter.swift in Sources */,
 				9B10E02429D650AD002BDB2B /* SwiftUIView.swift in Sources */,

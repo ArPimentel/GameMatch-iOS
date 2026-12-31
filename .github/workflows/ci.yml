@@ -1,0 +1,47 @@
+name: CI
+on:
+  push:
+    branches: [main, feat/backend]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: pixolien_test
+          POSTGRES_USER: pixolien_test
+          POSTGRES_PASSWORD: pixolien_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      DB_URL: jdbc:postgresql://localhost:5432/pixolien_test
+      DB_USERNAME: pixolien_test
+      DB_PASSWORD: pixolien_test_only
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - run: mvn -B verify
+      - name: Démarrer le vrai serveur
+        run: |
+          java -jar target/api-0.0.1-SNAPSHOT.jar &
+          curl --retry 30 --retry-delay 2 --retry-connrefused -fsS http://localhost:3000/health
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compiler l'app pour le simulateur
+        run: >-
+          xcodebuild -project mcSwiftUI.xcodeproj -scheme mcSwiftUI -destination 'generic/platform=iOS Simulator'
+          CODE_SIGNING_ALLOWED=NO build

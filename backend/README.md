@@ -1,0 +1,46 @@
+# Pixolien, l'API
+
+Le serveur de l'app iPhone : comptes, annonces, swipe, matchs et messages.
+Java 21, Spring Boot 4.2, PostgreSQL et Flyway. Pas de paiement ni de caution
+dans cette première version.
+
+## Démarrer
+
+Il faut Java 21, Maven et PostgreSQL avec une base `pixolien`.
+
+```bash
+DB_USERNAME=pixolien DB_PASSWORD=... mvn spring-boot:run   # http://localhost:3000/health
+```
+
+## Les chemins
+
+Tout demande `Authorization: Bearer <jeton>`, sauf ceux marqués « public ».
+
+| Méthode | Chemin | Rôle |
+| --- | --- | --- |
+| GET | `/health` | état du serveur (public) |
+| POST | `/auth/register`, `/auth/login` | inscription, connexion (public) |
+| POST | `/auth/logout` | déconnexion |
+| GET, PUT | `/me` | lire, modifier son profil |
+| POST | `/me/delete` | supprimer son compte et tout son contenu |
+| GET | `/listings?kind=&console=&q=&page=` | chercher des annonces |
+| GET | `/listings/mine` | ses annonces |
+| POST | `/listings` | publier : `SALE`, `RENTAL` ou `EXCHANGE` |
+| DELETE | `/listings/{id}` | supprimer son annonce |
+| POST | `/listings/{id}/photo` | ajouter une photo, 5 Mo au plus |
+| GET | `/listings/{id}/photo` | voir la photo (public) |
+| GET | `/gamers/suggestions` | gamers à découvrir, même ville d'abord |
+| POST | `/swipes` | aimer ou passer ; deux likes font un match |
+| GET | `/matches` | ses matchs |
+| GET, POST | `/matches/{id}/messages` | lire (`?after=`), écrire |
+| POST | `/gamers/{id}/block` | bloquer |
+| POST | `/reports` | signaler un gamer ou une annonce |
+
+Une erreur a toujours la forme `{"error": "code", "message": "texte à afficher"}`.
+
+## Avant d'ouvrir la bêta
+
+- Héberger le serveur en https, avec des sauvegardes de la base.
+- Envoyer un e-mail pour confirmer l'adresse et réinitialiser le mot de passe.
+- Lire les signalements (table `report`) : aucune page admin pour l'instant.
+- Limiter le nombre d'inscriptions par visiteur (proxy ou hébergeur).
