@@ -27,3 +27,8 @@ Carthage/Build/
 *.mode1v3
 *.mode2v3
 *.perspectivev3
+
+# Back-end
+backend/target/
+.env
+.idea/

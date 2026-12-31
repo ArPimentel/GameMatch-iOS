@@ -7,7 +7,7 @@ struct Profil: View {
     @State private var rating = 5; @State private var isLiked = false
     var body: some View {
         ScrollView { VStack(alignment: .leading, spacing: 18) {
-            GMGamerCard(name: name, imageName: profileImageName, subtitle: "\(city) · \(age) ans", tag: "Profil joueur")
+            GMGamerCard(initials: String(name.drop(while: { $0 == "@" }).prefix(2)).uppercased(), name: name, detail: "\(city) · \(age) ans", rating: "\(rating)")
             if !bio.isEmpty { Text(bio).foregroundStyle(GMColor.brandSlate).gmCard() }
             HStack(spacing: 8) { GMChip(title: city, isSelected: true); GMChip(title: "\(age) ans") }
             section(titre: "Mes jeux", elements: yourGames); section(titre: "Jeux favoris", elements: favoriteGames); section(titre: "Profils favoris", elements: favoriteProfiles)
@@ -17,5 +17,5 @@ struct Profil: View {
     }
     @ViewBuilder private func section(titre: String, elements: [String]) -> some View { let visibles = elements.filter { !$0.isEmpty }; if !visibles.isEmpty { VStack(alignment: .leading, spacing: 10) { GMSectionHeader(title: titre); ScrollView(.horizontal, showsIndicators: false) { HStack(spacing: 8) { ForEach(visibles, id: \.self) { GMChip(title: $0) } } } }.gmCard() } }
 }
-struct RatingView: View { @Binding var rating: Int; var body: some View { HStack(spacing: 6) { ForEach(1...5, id: \.self) { index in Button { rating = index } label: { Image(systemName: index <= rating ? "star.fill" : "star").foregroundStyle(GMColor.warning) }.buttonStyle(.plain).accessibilityLabel("Note \(index) sur 5") } } } }
+struct RatingView: View { @Binding var rating: Int; var body: some View { HStack(spacing: 6) { ForEach(1...5, id: \.self) { index in Button { rating = index } label: { Image(systemName: index <= rating ? "star.fill" : "star").foregroundStyle(GMColor.star) }.buttonStyle(.plain).accessibilityLabel("Note \(index) sur 5") } } } }
 struct Profil_Previews: PreviewProvider { static var previews: some View { Profil(profileImageName: "yahiko", name: "@Yahiko_Pain", bio: "Joueur passionné, échange et location entre passionnés.", city: "Paris", age: 26, yourGames: ["Zelda"], favoriteGames: ["Zelda", "Mario Kart"], favoriteProfiles: ["@jean_bon"]) } }

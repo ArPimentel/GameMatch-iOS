@@ -16,4 +16,6 @@ Je reprends dans l’app les écrans que j’ai dessinés pour Pixolien : accuei
 
 ## Essayer le projet
 
-Ouvre `mcSwiftUI.xcodeproj` dans Xcode, choisis un simulateur iPhone, puis lance le projet. Les profils, les matchs et les messages sont des exemples : aucun compte et aucune donnée réelle.
+Ouvre `mcSwiftUI.xcodeproj` dans Xcode, choisis un simulateur iPhone, puis lance le projet. « Voir la démo sans compte » montre des profils et des annonces d’exemple.
+
+Pour de vrais comptes, lance d’abord le serveur ([backend/README.md](backend/README.md)). Son adresse se règle dans `CustomFonts-Info.plist`, clé `PixolienAPIURL`. Les liens Instagram et Facebook se règlent au même endroit et restent cachés tant qu’ils sont vides.

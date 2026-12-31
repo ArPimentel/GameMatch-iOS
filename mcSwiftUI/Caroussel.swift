@@ -10,7 +10,7 @@ struct Caroussel: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(alignment: .top, spacing: 14) {
                     ForEach(listeJeux) { jeux in
-                        GMProductCard(title: jeux.title, imageName: jeux.image, subtitle: "\(jeux.category) · PEGI \(jeux.ageLimit)", price: String(format: "%.2f €", jeux.price))
+                        GMProductCard(imageName: jeux.image, title: jeux.title, subtitle: "\(jeux.category) · PEGI \(jeux.ageLimit)", price: String(format: "%.2f €", jeux.price))
                     }
                 }.padding(.horizontal, 16)
             }
@@ -18,4 +18,4 @@ struct Caroussel: View {
     }
 }
 
-struct Caroussel_Previews: PreviewProvider { static var previews: some View { Caroussel(listeJeux: tabJeux1, text: "Jeux près de toi") } }
+struct Caroussel_Previews: PreviewProvider { static var previews: some View { Caroussel(listeJeux: tabJeux3, text: "Jeux près de toi") } }

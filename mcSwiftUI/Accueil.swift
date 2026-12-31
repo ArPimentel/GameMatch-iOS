@@ -13,7 +13,7 @@ struct Accueil: View {
                         HStack(spacing: 8) { GMChip(title: "Vente", isSelected: true); GMChip(title: "Location"); GMChip(title: "Échange") }
                     }.padding(.horizontal, 16)
                     Caroussel(listeJeux: tabJeux2, text: "Vente")
-                    Caroussel(listeJeux: tabJeux1, text: "Location")
+                    Caroussel(listeJeux: tabJeux3, text: "Location")
                     Caroussel(listeJeux: tabJeux, text: "Échange")
                     GMPrimaryButton(title: "Publier un jeu", systemImage: "plus.circle.fill") { showSheet = true }.padding(.horizontal, 16)
                 }.padding(.vertical, 16)
