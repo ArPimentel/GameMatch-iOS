@@ -1,6 +1,8 @@
 package com.pixolien.api.config;
 
 import com.pixolien.api.service.AccountService;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
 import java.time.Clock;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -15,7 +17,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
-/** Tout demande un compte, sauf la santé, l'inscription, la connexion et les photos d'annonces. */
+/** Public : santé, inscription, connexion, mot de passe oublié, photos d'annonces. Le reste veut un e-mail confirmé. */
 @Configuration
 @EnableWebSecurity
 public class SecurityConfiguration {
@@ -38,18 +40,27 @@ public class SecurityConfiguration {
                 .logout(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> {
                     auth.requestMatchers(HttpMethod.GET, "/health", "/listings/*/photo").permitAll();
-                    auth.requestMatchers(HttpMethod.POST, "/auth/register", "/auth/login").permitAll();
+                    auth.requestMatchers(HttpMethod.POST, "/auth/register", "/auth/login", "/auth/forgot", "/auth/reset")
+                            .permitAll();
                     auth.requestMatchers("/error").permitAll();
-                    auth.anyRequest().authenticated();
+                    auth.requestMatchers("/me", "/me/delete", "/auth/**").authenticated();
+                    auth.anyRequest().hasAuthority(BearerTokenFilter.VERIFIED);
                 })
-                .exceptionHandling(errors -> errors.authenticationEntryPoint((request, response, e) -> {
-                    response.setStatus(401);
-                    response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-                    response.setCharacterEncoding("UTF-8");
-                    response.getWriter().write("{\"error\":\"unauthenticated\",\"message\":\"Connecte-toi pour continuer.\"}");
-                }))
+                .exceptionHandling(errors -> errors
+                        .authenticationEntryPoint((request, response, e) ->
+                                refuse(response, 401, "unauthenticated", "Connecte-toi pour continuer."))
+                        .accessDeniedHandler((request, response, e) ->
+                                refuse(response, 403, "email-not-verified", "Confirme ton e-mail pour continuer.")))
                 .addFilterBefore(new BearerTokenFilter(accounts), UsernamePasswordAuthenticationFilter.class)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .build();
+    }
+
+    private static void refuse(HttpServletResponse response, int status, String code, String message)
+            throws IOException {
+        response.setStatus(status);
+        response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+        response.setCharacterEncoding("UTF-8");
+        response.getWriter().write("{\"error\":\"%s\",\"message\":\"%s\"}".formatted(code, message));
     }
 }

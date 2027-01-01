@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -17,6 +18,8 @@ import org.springframework.web.filter.OncePerRequestFilter;
 // sinon Spring l'ajouterait aussi en dehors de la sécurité.
 public class BearerTokenFilter extends OncePerRequestFilter {
 
+    /** Droit des comptes dont l'e-mail est confirmé. */
+    public static final String VERIFIED = "VERIFIED";
     private static final String PREFIX = "Bearer ";
     private final AccountService accounts;
 
@@ -34,9 +37,10 @@ public class BearerTokenFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
         String token = token(request);
         if (token != null) {
-            accounts.gamerFor(token).ifPresent(id -> {
+            accounts.gamerFor(token).ifPresent(gamer -> {
                 SecurityContext context = SecurityContextHolder.createEmptyContext();
-                context.setAuthentication(UsernamePasswordAuthenticationToken.authenticated(id, null, List.of()));
+                context.setAuthentication(UsernamePasswordAuthenticationToken.authenticated(gamer.id(), null,
+                        gamer.verified() ? List.of(new SimpleGrantedAuthority(VERIFIED)) : List.of()));
                 SecurityContextHolder.setContext(context);
             });
         }

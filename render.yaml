@@ -24,6 +24,11 @@ services:
         fromDatabase:
           name: pixolien-db
           property: password
+      # À remplir à la main dans Render (Environment). Sans elles, aucun e-mail ne part.
+      - key: BREVO_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        sync: false
 
 databases:
   - name: pixolien-db

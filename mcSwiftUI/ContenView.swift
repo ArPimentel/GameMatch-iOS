@@ -6,7 +6,7 @@ struct ContentView: View {
     @StateObject private var session = AppSession()
     var body: some View {
         Group {
-            if session.restoring { ProgressView() } else if session.me != nil { LiveTabs() } else if session.demo { demo } else { Inscription() }
+            if session.restoring { ProgressView() } else if let me = session.me { if me.emailVerified == false { ConfirmerEmail(email: me.email) } else { LiveTabs() } } else if session.demo { demo } else { Inscription() }
         }
         .environmentObject(session)
         .task { await session.restore() }

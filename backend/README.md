@@ -20,6 +20,8 @@ Tout demande `Authorization: Bearer <jeton>`, sauf ceux marqués « public ».
 | --- | --- | --- |
 | GET | `/health` | état du serveur (public) |
 | POST | `/auth/register`, `/auth/login` | inscription, connexion (public) |
+| POST | `/auth/forgot`, `/auth/reset` | mot de passe oublié : recevoir un code, puis le changer (public) |
+| POST | `/auth/verify`, `/auth/verify/resend` | confirmer son e-mail, renvoyer le code |
 | POST | `/auth/logout` | déconnexion |
 | GET, PUT | `/me` | lire, modifier son profil |
 | POST | `/me/delete` | supprimer son compte et tout son contenu |
@@ -45,6 +47,7 @@ Le fichier `render.yaml`, à la racine du dépôt, crée le serveur et la base. 
 ## Avant d'ouvrir la bêta
 
 - Héberger le serveur en https, avec des sauvegardes de la base.
-- Envoyer un e-mail pour confirmer l'adresse et réinitialiser le mot de passe.
+- Activer les e-mails : créer une clé API Brevo, valider l'adresse d'expéditeur, puis remplir `BREVO_API_KEY`
+  et `MAIL_FROM` dans Render. Dès qu'elles sont là, un compte doit confirmer son adresse avant d'utiliser l'app.
 - Lire les signalements (table `report`) : aucune page admin pour l'instant.
 - Limiter le nombre d'inscriptions par visiteur (proxy ou hébergeur).
