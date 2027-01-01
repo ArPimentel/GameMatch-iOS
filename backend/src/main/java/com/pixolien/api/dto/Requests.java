@@ -33,6 +33,18 @@ public final class Requests {
     public record Login(@NotBlank @Size(max = 254) String email, @NotBlank @Size(max = 64) String password) {
     }
 
+    public record Code(@NotNull @Pattern(regexp = "[0-9]{6}", message = "6 chiffres") String code) {
+    }
+
+    public record Forgot(@NotBlank @Size(max = 254) String email) {
+    }
+
+    public record Reset(
+            @NotBlank @Size(max = 254) String email,
+            @NotNull @Pattern(regexp = "[0-9]{6}", message = "6 chiffres") String code,
+            @NotNull @Size(min = 8, max = 64, message = "8 à 64 caractères") String password) {
+    }
+
     public record Profile(
             @NotNull @Pattern(regexp = CONSOLES) String console,
             @NotBlank @Size(max = 80) String city,

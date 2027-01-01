@@ -37,12 +37,36 @@ public class AccountController {
     @PostMapping("/auth/register")
     @ResponseStatus(HttpStatus.CREATED)
     public Views.Session register(@Valid @RequestBody Requests.Register form) {
-        return accounts.register(form);
+        Views.Session session = accounts.register(form);
+        accounts.sendVerification(session.me().id());
+        return session;
     }
 
     @PostMapping("/auth/login")
     public Views.Session login(@Valid @RequestBody Requests.Login form) {
         return accounts.login(form);
+    }
+
+    @PostMapping("/auth/verify")
+    public Views.Me verify(@AuthenticationPrincipal UUID me, @Valid @RequestBody Requests.Code form) {
+        return accounts.verify(me, form.code());
+    }
+
+    @PostMapping("/auth/verify/resend")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void resend(@AuthenticationPrincipal UUID me) {
+        accounts.sendVerification(me);
+    }
+
+    @PostMapping("/auth/forgot")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void forgot(@Valid @RequestBody Requests.Forgot form) {
+        accounts.forgot(form.email());
+    }
+
+    @PostMapping("/auth/reset")
+    public Views.Session reset(@Valid @RequestBody Requests.Reset form) {
+        return accounts.reset(form);
     }
 
     @PostMapping("/auth/logout")
@@ -53,13 +77,13 @@ public class AccountController {
 
     @GetMapping("/me")
     public Views.Me me(@AuthenticationPrincipal UUID me) {
-        return gamers.me(me);
+        return accounts.me(me);
     }
 
     @PutMapping("/me")
     public Views.Me update(@AuthenticationPrincipal UUID me, @Valid @RequestBody Requests.Profile form) {
         gamers.update(me, form);
-        return gamers.me(me);
+        return accounts.me(me);
     }
 
     // Exigé par l'App Store : le compte se supprime depuis l'app.

@@ -13,7 +13,8 @@ public final class Views {
     public record Session(String token, Instant expiresAt, Me me) {
     }
 
-    public record Me(UUID id, String pseudo, String email, String console, String city, String bio) {
+    public record Me(UUID id, String pseudo, String email, String console, String city, String bio,
+                     boolean emailVerified) {
     }
 
     public record Gamer(UUID id, String pseudo, String console, String city, String bio) {

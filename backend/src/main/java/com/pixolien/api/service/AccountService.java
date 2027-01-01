@@ -2,6 +2,7 @@ package com.pixolien.api.service;
 
 import com.pixolien.api.dto.Requests;
 import com.pixolien.api.dto.Views;
+import com.pixolien.api.repository.EmailCodeRepository.Purpose;
 import com.pixolien.api.repository.GamerRepository;
 import com.pixolien.api.repository.GamerRepository.Credentials;
 import java.nio.charset.StandardCharsets;
@@ -21,6 +22,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 
 @Service
 public class AccountService {
@@ -30,13 +32,18 @@ public class AccountService {
     private final GamerRepository gamers;
     private final PasswordEncoder passwords;
     private final LoginThrottle throttle;
+    private final EmailCodes codes;
+    private final TransactionTemplate transaction;
     private final SecureRandom random = new SecureRandom();
     private final String unknownAccountHash;
 
-    public AccountService(GamerRepository gamers, PasswordEncoder passwords, LoginThrottle throttle) {
+    public AccountService(GamerRepository gamers, PasswordEncoder passwords, LoginThrottle throttle,
+                          EmailCodes codes, TransactionTemplate transaction) {
         this.gamers = gamers;
         this.passwords = passwords;
         this.throttle = throttle;
+        this.codes = codes;
+        this.transaction = transaction;
         this.unknownAccountHash = passwords.encode("compte-inconnu");
     }
 
@@ -64,8 +71,57 @@ public class AccountService {
         return open(found.get().id());
     }
 
-    public Optional<UUID> gamerFor(String token) {
-        return gamers.gamerByToken(hash(token));
+    /** Sans envoi d'e-mails réglé, tous les comptes passent pour confirmés. */
+    public Optional<GamerRepository.Identity> gamerFor(String token) {
+        return gamers.gamerByToken(hash(token))
+                .map(g -> new GamerRepository.Identity(g.id(), g.verified() || !codes.enabled()));
+    }
+
+    public Views.Me me(UUID id) {
+        Views.Me me = gamers.me(id);
+        return codes.enabled() ? me
+                : new Views.Me(me.id(), me.pseudo(), me.email(), me.console(), me.city(), me.bio(), true);
+    }
+
+    public void sendVerification(UUID id) {
+        Views.Me me = me(id);
+        if (!me.emailVerified() && !codes.send(id, me.email(), Purpose.VERIFY)) {
+            throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "too-many-emails",
+                    "Un code est déjà parti. Regarde tes spams, ou réessaie dans une minute.");
+        }
+    }
+
+    public Views.Me verify(UUID id, String code) {
+        if (!me(id).emailVerified()) {
+            codes.check(id, Purpose.VERIFY, code);
+            gamers.markVerified(id);
+        }
+        return me(id);
+    }
+
+    /** Même réponse que le compte existe ou non. */
+    public void forgot(String typedEmail) {
+        if (!codes.enabled()) {
+            throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "mail-off",
+                    "L'envoi d'e-mails n'est pas encore activé. Réessaie plus tard.");
+        }
+        String email = normalize(typedEmail);
+        gamers.credentialsByEmail(email).ifPresent(c -> codes.send(c.id(), email, Purpose.RESET));
+    }
+
+    // Pas de @Transactional sur tout : un essai raté doit rester compté.
+    public Views.Session reset(Requests.Reset form) {
+        checkLength(form.password());
+        String email = normalize(form.email());
+        UUID id = gamers.credentialsByEmail(email).map(Credentials::id).orElseThrow(EmailCodes::wrongCode);
+        codes.check(id, Purpose.RESET, form.code());
+        String passwordHash = passwords.encode(form.password());
+        Views.Session session = transaction.execute(status -> {
+            gamers.changePassword(id, passwordHash);
+            return open(id);
+        });
+        throttle.succeeded(email);
+        return session;
     }
 
     public void logout(String token) {
@@ -88,7 +144,7 @@ public class AccountService {
         String token = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
         Instant expiresAt = Instant.now().plus(SESSION).truncatedTo(ChronoUnit.SECONDS);
         gamers.saveToken(hash(token), id, expiresAt);
-        return new Views.Session(token, expiresAt, gamers.me(id));
+        return new Views.Session(token, expiresAt, me(id));
     }
 
     private boolean matches(String password, String hash) {

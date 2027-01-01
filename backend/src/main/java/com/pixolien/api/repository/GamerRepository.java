@@ -16,6 +16,9 @@ public class GamerRepository {
     public record Credentials(UUID id, String passwordHash) {
     }
 
+    public record Identity(UUID id, boolean verified) {
+    }
+
     private final JdbcClient db;
 
     public GamerRepository(JdbcClient db) {
@@ -41,7 +44,7 @@ public class GamerRepository {
     }
 
     public Views.Me me(UUID id) {
-        return db.sql("select id, pseudo, email, console, city, bio from gamer where id = ?").param(id)
+        return db.sql("select id, pseudo, email, console, city, bio, email_verified from gamer where id = ?").param(id)
                 .query(Views.Me.class).single();
     }
 
@@ -61,9 +64,23 @@ public class GamerRepository {
                 .params(hash, gamerId, Timestamp.from(expiresAt)).update();
     }
 
-    public Optional<UUID> gamerByToken(String hash) {
-        return db.sql("select gamer_id from session_token where token_hash = ? and expires_at > now()")
-                .param(hash).query(UUID.class).optional();
+    public Optional<Identity> gamerByToken(String hash) {
+        return db.sql("""
+                select g.id, g.email_verified as verified
+                from session_token t join gamer g on g.id = t.gamer_id
+                where t.token_hash = ? and t.expires_at > now()
+                """).param(hash).query(Identity.class).optional();
+    }
+
+    public void markVerified(UUID id) {
+        db.sql("update gamer set email_verified = true where id = ?").param(id).update();
+    }
+
+    /** Le code reçu prouve aussi l'adresse. Tous les appareils sont déconnectés. */
+    public void changePassword(UUID id, String passwordHash) {
+        db.sql("update gamer set password_hash = ?, email_verified = true where id = ?")
+                .params(passwordHash, id).update();
+        db.sql("delete from session_token where gamer_id = ?").param(id).update();
     }
 
     public void deleteToken(String hash) {

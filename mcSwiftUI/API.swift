@@ -5,7 +5,7 @@ import Security
 
 struct Gamer: Codable, Identifiable { let id: UUID; let pseudo, console, city, bio: String }
 
-struct Me: Codable { let id: UUID; let pseudo, email, console, city, bio: String }
+struct Me: Codable { let id: UUID; let pseudo, email, console, city, bio: String; let emailVerified: Bool? }
 
 struct SessionReply: Codable { let token: String; let me: Me }
 
@@ -68,6 +68,12 @@ final class PixolienAPI {
         return try await send("POST", "auth/register", Form(pseudo: pseudo, email: email, password: password, console: console, city: city, adult: true))
     }
     func login(email: String, password: String) async throws -> SessionReply { try await send("POST", "auth/login", ["email": email, "password": password]) }
+    func verifyEmail(code: String) async throws -> Me { try await send("POST", "auth/verify", ["code": code]) }
+    func resendCode() async throws { try await run("POST", "auth/verify/resend") }
+    func forgotPassword(email: String) async throws { try await run("POST", "auth/forgot", ["email": email]) }
+    func resetPassword(email: String, code: String, password: String) async throws -> SessionReply {
+        try await send("POST", "auth/reset", ["email": email, "code": code, "password": password])
+    }
     func logout() async throws { try await run("POST", "auth/logout") }
     func me() async throws -> Me { try await get("me") }
     func updateProfile(console: String, city: String, bio: String) async throws -> Me { try await send("PUT", "me", ["console": console, "city": city, "bio": bio]) }
