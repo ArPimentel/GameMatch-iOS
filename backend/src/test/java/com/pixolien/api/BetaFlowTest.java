@@ -46,11 +46,12 @@ class BetaFlowTest {
     void keepsASignupFromTheSiteAndShowsItToTheOwner() throws Exception {
         signUp(email, "premier", true).andExpect(status().isNoContent())
                 .andExpect(header().string("Access-Control-Allow-Origin", SITE));
-        signUp(email.toUpperCase(), "second-" + email, true).andExpect(status().isNoContent());
+        String second = "second-" + email.substring(0, 8);
+        signUp(email.toUpperCase(), second, true).andExpect(status().isNoContent());
         list("cle-de-test").andExpect(status().isOk())
                 .andExpect(content().string(containsString("premier  <" + email + ">")))
                 .andExpect(content().string(containsString("Message : Mario Kart")))
-                .andExpect(content().string(not(containsString("second-" + email))));
+                .andExpect(content().string(not(containsString(second))));
     }
 
     @Test
