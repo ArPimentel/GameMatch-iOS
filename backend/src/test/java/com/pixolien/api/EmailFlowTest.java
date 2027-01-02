@@ -52,6 +52,10 @@ class EmailFlowTest {
                 public void send(String to, String subject, String text) {
                     INBOX.put(to, text);
                 }
+
+                @Override
+                public void notifyOwner(String replyTo, String subject, String text) {
+                }
             };
         }
     }

@@ -23,13 +23,13 @@ public class BetaSignupRepository {
         return db.sql("select count(*) from beta_signup").query(Long.class).single();
     }
 
-    /** Un e-mail déjà inscrit garde sa première inscription. */
-    public void add(Requests.BetaSignup form) {
-        db.sql("""
+    /** Un e-mail déjà inscrit garde sa première inscription : la réponse est alors faux. */
+    public boolean add(Requests.BetaSignup form) {
+        return db.sql("""
                 insert into beta_signup (pseudo, email, city, console, wants_iphone, wants_exchange, feedback)
                 values (?, ?, ?, ?, ?, ?, ?) on conflict do nothing
                 """).params(form.pseudo().strip(), form.email().strip(), form.city(), form.console(),
-                form.wantsIphone(), form.wantsExchange(), form.feedback().strip()).update();
+                form.wantsIphone(), form.wantsExchange(), form.feedback().strip()).update() == 1;
     }
 
     public List<Signup> all() {

@@ -27,7 +27,7 @@ class BrevoMailerTest {
             exchange.close();
         });
         brevo.start();
-        BrevoMailer mailer = new BrevoMailer("cle", "jeu@example.com", "http://localhost:" + brevo.getAddress().getPort());
+        BrevoMailer mailer = new BrevoMailer("cle", "jeu@example.com", "", "http://localhost:" + brevo.getAddress().getPort());
         try {
             assertTrue(mailer.enabled());
             mailer.send("gamer@example.com", "Sujet", "Ton code : 123456");
@@ -44,7 +44,7 @@ class BrevoMailerTest {
 
     @Test
     void staysOffWithoutAKeyOrASender() {
-        assertFalse(new BrevoMailer("", "jeu@example.com", "http://localhost").enabled());
-        assertFalse(new BrevoMailer("cle", " ", "http://localhost").enabled());
+        assertFalse(new BrevoMailer("", "jeu@example.com", "", "http://localhost").enabled());
+        assertFalse(new BrevoMailer("cle", " ", "", "http://localhost").enabled());
     }
 }
