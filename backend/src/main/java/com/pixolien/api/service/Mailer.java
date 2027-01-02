@@ -6,4 +6,7 @@ public interface Mailer {
     boolean enabled();
 
     void send(String to, String subject, String text);
+
+    /** Prévient le propriétaire du site. « Répondre » écrit à replyTo. Sans adresse réglée, ne fait rien. */
+    void notifyOwner(String replyTo, String subject, String text);
 }

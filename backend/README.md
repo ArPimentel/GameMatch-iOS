@@ -49,6 +49,8 @@ Le fichier `render.yaml`, à la racine du dépôt, crée le serveur et la base. 
 ## Avant d'ouvrir la bêta
 
 - Héberger le serveur en https, avec des sauvegardes de la base.
+- Être prévenu des inscriptions bêta : valider son adresse chez Brevo, puis remplir `BREVO_API_KEY` et
+  `BETA_NOTIFY_EMAIL` dans Render. Sans `MAIL_FROM`, rien ne change pour les comptes de l'app.
 - Activer les e-mails : créer une clé API Brevo, valider l'adresse d'expéditeur, puis remplir `BREVO_API_KEY`
   et `MAIL_FROM` dans Render. Dès qu'elles sont là, un compte doit confirmer son adresse avant d'utiliser l'app.
 - Lire les signalements (table `report`) : aucune page admin pour l'instant.

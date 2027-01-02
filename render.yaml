@@ -29,6 +29,9 @@ services:
         sync: false
       - key: MAIL_FROM
         sync: false
+      # Adresse prévenue à chaque inscription bêta. Avec BREVO_API_KEY, elle suffit : MAIL_FROM peut rester vide.
+      - key: BETA_NOTIFY_EMAIL
+        sync: false
       # Créée par Render. C'est le mot de passe de la page /beta, qui liste les inscrits.
       - key: BETA_ADMIN_KEY
         generateValue: true

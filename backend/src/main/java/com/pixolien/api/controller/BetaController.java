@@ -3,6 +3,7 @@ package com.pixolien.api.controller;
 import com.pixolien.api.dto.Requests;
 import com.pixolien.api.repository.BetaSignupRepository;
 import com.pixolien.api.service.ApiException;
+import com.pixolien.api.service.Mailer;
 import jakarta.validation.Valid;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -32,10 +33,13 @@ public class BetaController {
             DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").withZone(ZoneId.of("Europe/Paris"));
 
     private final BetaSignupRepository signups;
+    private final Mailer mailer;
     private final String adminKey;
 
-    public BetaController(BetaSignupRepository signups, @Value("${beta.admin-key}") String adminKey) {
+    public BetaController(BetaSignupRepository signups, Mailer mailer,
+                          @Value("${beta.admin-key}") String adminKey) {
         this.signups = signups;
+        this.mailer = mailer;
         this.adminKey = adminKey.trim();
     }
 
@@ -45,7 +49,30 @@ public class BetaController {
         if (signups.count() >= MAX_SIGNUPS) {
             throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "beta-full", "Les inscriptions sont fermées.");
         }
-        signups.add(form);
+        if (signups.add(form)) {
+            mailer.notifyOwner(form.email().strip(), "Nouvel inscrit à la bêta Pixolien : " + oneLine(form.pseudo()), """
+                    %s vient de s'inscrire à la bêta.
+
+                    E-mail : %s
+                    Ville : %s
+                    Console : %s
+                    Veut l'app iPhone : %s
+                    Veut échanger à Lille : %s
+                    Message : %s
+
+                    Réponds à cet e-mail pour lui écrire directement.
+                    """.formatted(oneLine(form.pseudo()), form.email().strip(), oneLine(form.city()),
+                    oneLine(form.console()), yesNo(form.wantsIphone()), yesNo(form.wantsExchange()),
+                    form.feedback().isBlank() ? "aucun" : oneLine(form.feedback())));
+        }
+    }
+
+    private static String oneLine(String text) {
+        return text.strip().replaceAll("\\s+", " ");
+    }
+
+    private static String yesNo(boolean value) {
+        return value ? "oui" : "non";
     }
 
     // Ouvert dans un navigateur : il demande un identifiant (libre) et un mot de passe (la clé).
@@ -64,8 +91,8 @@ public class BetaController {
     private static String describe(BetaSignupRepository.Signup s) {
         return "%s  %s  <%s>\n%s, %s, iPhone : %s, échange à Lille : %s%s".formatted(
                 DAY.format(s.createdAt()), s.pseudo(), s.email(), s.city(), s.console(),
-                s.wantsIphone() ? "oui" : "non", s.wantsExchange() ? "oui" : "non",
-                s.feedback().isEmpty() ? "" : "\nMessage : " + s.feedback().replaceAll("\\s+", " "));
+                yesNo(s.wantsIphone()), yesNo(s.wantsExchange()),
+                s.feedback().isEmpty() ? "" : "\nMessage : " + oneLine(s.feedback()));
     }
 
     // Sans clé réglée, personne n'entre.
