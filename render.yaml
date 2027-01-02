@@ -29,6 +29,9 @@ services:
         sync: false
       - key: MAIL_FROM
         sync: false
+      # Créée par Render. C'est le mot de passe de la page /beta, qui liste les inscrits.
+      - key: BETA_ADMIN_KEY
+        generateValue: true
 
 databases:
   - name: pixolien-db

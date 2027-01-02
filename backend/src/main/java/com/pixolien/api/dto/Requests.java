@@ -30,6 +30,18 @@ public final class Requests {
             @AssertTrue(message = "la bêta est réservée aux adultes") boolean adult) {
     }
 
+    // Formulaire bêta du site.
+    public record BetaSignup(
+            @NotBlank @Size(max = 40) String pseudo,
+            @NotBlank @Email @Size(max = 254) String email,
+            @NotBlank @Size(max = 40) String city,
+            @NotBlank @Size(max = 40) String console,
+            boolean wantsIphone,
+            boolean wantsExchange,
+            @NotNull @Size(max = 600) String feedback,
+            @AssertTrue(message = "accord nécessaire pour te contacter") boolean consent) {
+    }
+
     public record Login(@NotBlank @Size(max = 254) String email, @NotBlank @Size(max = 64) String password) {
     }
 

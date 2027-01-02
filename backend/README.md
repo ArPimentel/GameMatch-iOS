@@ -19,6 +19,8 @@ Tout demande `Authorization: Bearer <jeton>`, sauf ceux marqués « public ».
 | Méthode | Chemin | Rôle |
 | --- | --- | --- |
 | GET | `/health` | état du serveur (public) |
+| POST | `/beta` | formulaire bêta du site (public) |
+| GET | `/beta` | liste des inscrits ; mot de passe : `BETA_ADMIN_KEY` |
 | POST | `/auth/register`, `/auth/login` | inscription, connexion (public) |
 | POST | `/auth/forgot`, `/auth/reset` | mot de passe oublié : recevoir un code, puis le changer (public) |
 | POST | `/auth/verify`, `/auth/verify/resend` | confirmer son e-mail, renvoyer le code |
